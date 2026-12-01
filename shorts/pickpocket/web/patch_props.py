@@ -1,0 +1,21 @@
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+s = open(src).read()
+a = "  if (pr.kind === 'toycar')"
+assert s.count(a) == 1
+add = r'''  if (pr.kind === 'wallet') { g.save(); g.translate(x, y); g.rotate(pr.rot || -0.15); const w = 30 * u, h = 22 * u; g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.roundRect(-w / 2 + 2 * u, -h / 2 + 3 * u, w, h, 4 * u); g.fill();
+    if (pr.full !== false) { g.fillStyle = '#5ab86a'; g.strokeStyle = '#1a1414'; g.lineWidth = 1.6 * u; g.beginPath(); g.rect(-w / 2 + 4 * u, -h / 2 - 6 * u, w * 0.62, 10 * u); g.fill(); g.stroke(); g.fillStyle = '#f4f6fb'; g.beginPath(); g.rect(w * 0.05, -h / 2 - 4 * u, w * 0.36, 8 * u); g.fill(); g.stroke(); g.fillStyle = '#2a4a9a'; g.fillRect(w * 0.05 + u, -h / 2 - 3.5 * u, w * 0.34, 2.4 * u); }
+    const gr = g.createLinearGradient(0, -h / 2, 0, h / 2); gr.addColorStop(0, '#9a5a2e'); gr.addColorStop(1, '#5a2e14'); g.fillStyle = gr; g.strokeStyle = '#1a1414'; g.lineWidth = 2.4 * u; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 4 * u); g.fill(); g.stroke();
+    g.strokeStyle = '#f0c890'; g.lineWidth = 0.9 * u; g.setLineDash([2.2 * u, 1.6 * u]); g.beginPath(); g.roundRect(-w / 2 + 2.2 * u, -h / 2 + 2.2 * u, w - 4.4 * u, h - 4.4 * u, 3 * u); g.stroke(); g.setLineDash([]); g.strokeStyle = '#3a1a0a'; g.lineWidth = 1.2 * u; g.beginPath(); g.moveTo(0, -h / 2 + 1.5 * u); g.lineTo(0, h / 2 - 1.5 * u); g.stroke();
+    g.fillStyle = 'rgba(255,230,190,.35)'; g.beginPath(); g.ellipse(-w * 0.2, -h * 0.25, w * 0.22, h * 0.12, -0.2, 0, 7); g.fill(); g.restore(); }
+  if (pr.kind === 'paper') { g.save(); g.translate(x, y); g.rotate(pr.rot || 0.04); const w = 74 * u, h = 96 * u; g.fillStyle = '#f4efe0'; g.strokeStyle = '#1a1414'; g.lineWidth = 2.4 * u; g.beginPath(); g.rect(-w / 2, -h * 0.75, w, h); g.fill(); g.stroke(); g.translate(0, h * 0.25); g.textAlign = 'center'; g.fillStyle = '#141414'; g.font = `italic 900 ${7.5 * u}px Georgia`; g.fillText('The Daily Courier', 0, -h + 10 * u); g.fillRect(-w / 2 + 3 * u, -h + 13 * u, w - 6 * u, 1.2 * u);
+    g.font = `900 ${10.5 * u}px Arial Black`; g.fillText('GENTLEMAN', 0, -h + 27 * u); g.fillText('THIEF', 0, -h + 39 * u); g.fillStyle = '#c8141e'; g.fillText('STRIKES', 0, -h + 51 * u); g.fillText('AGAIN!', 0, -h + 63 * u); g.fillStyle = '#d8d2c0'; g.fillRect(-w / 2 + 4 * u, -h + 68 * u, w * 0.45, 24 * u); g.fillStyle = '#1e1e24'; g.beginPath(); g.ellipse(-w / 2 + 4 * u + w * 0.225, -h + 80 * u, 12 * u, 3 * u, 0, 0, 7); g.fill(); g.fillRect(-w / 2 + 4 * u + w * 0.225 - 7 * u, -h + 72 * u, 14 * u, 8 * u);
+    g.fillStyle = '#8a8478'; for (let k = 0; k < 6; k++) g.fillRect(4 * u, -h + 70 * u + k * 4 * u, 28 * u, 1.6 * u); g.restore(); }
+  if (pr.kind === 'card') { g.save(); g.translate(x, y); g.rotate(pr.rot || -0.1); p.poly([[-22 * u, -14 * u], [22 * u, -14 * u], [22 * u, 14 * u], [-22 * u, 14 * u]], '#fffaf0', 2 * u); g.font = `italic ${7 * u}px Georgia`; g.fillStyle = '#1e2a6a'; g.textAlign = 'left'; g.fillText(pr.l1 || 'Found this.', -18 * u, -3 * u); g.fillText(pr.l2 || 'Be more careful.', -18 * u, 8 * u); g.restore(); }
+  if (pr.kind === 'candle') { p.ell(x, y + 4 * u, 14 * u, 4 * u, '#e8b848', 2 * u); p.poly([[x - 5 * u, y + 2 * u], [x + 5 * u, y + 2 * u], [x + 5 * u, y - 26 * u], [x - 5 * u, y - 26 * u]], '#fbf6e4', 1.8 * u); const fl = 1 + 0.15 * Math.sin(t * 20); g.save(); g.fillStyle = 'rgba(255,200,90,.35)'; g.beginPath(); g.arc(x, y - 34 * u, 22 * u * fl, 0, 7); g.fill(); g.restore(); p.ell(x, y - 33 * u, 4 * u, 8 * u * fl, '#ffd84a', 1.2 * u); p.ell(x, y - 31 * u, 2 * u, 4 * u, '#fff8e0', 0); }
+  if (pr.kind === 'key') { g.save(); g.translate(x, y); g.rotate(pr.rot || -0.6); p.ell(0, 0, 8 * u, 8 * u, '#e8b848', 2 * u); p.ell(0, 0, 3.4 * u, 3.4 * u, '#5a3a1a', 0); p.poly([[6 * u, -2 * u], [34 * u, -2 * u], [34 * u, 6 * u], [30 * u, 6 * u], [28 * u, 3 * u], [25 * u, 6 * u], [22 * u, 3 * u], [19 * u, 2 * u], [6 * u, 2 * u]], '#e8b848', 1.6 * u); g.restore(); }
+  if (pr.kind === 'soap') { p.poly([[x - 18 * u, y - 8 * u], [x + 18 * u, y - 8 * u], [x + 18 * u, y + 8 * u], [x - 18 * u, y + 8 * u]], '#f4a8c8', 2 * u); g.save(); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x - 14 * u, y - 6 * u, 20 * u, 3 * u); g.restore(); }
+'''
+s = s.replace(a, add + a)
+open(dst, 'w').write(s)
+print('ok')
