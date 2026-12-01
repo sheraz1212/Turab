@@ -54,7 +54,7 @@ const mkWallet = (s = 1) => { const G = new THREE.Group(); PKG.add(G); G.scale.s
     else { for (let k = 0; k < 3; k++) { const b = add(box(W * 0.84, 0.0008, H * 0.5), M(['#5aa86a', '#4a985a', '#6ab87a'][k], { roughness: 0.8 }), W / 2, T + 0.002 + k * 0.0009, -H * 0.2 + k * 0.004, P, false); } add(rbox(W * 0.9, 0.003, H * 0.42, 0.001, 2), LEATHER, W / 2, T + 0.005, H * 0.22, P); }
     return P; };
   const L = leaf(-1), Rt = leaf(1); G.userData = { L, R: Rt, W, H }; G.visible = false; return G; };
-const setWallet = (G, o) => { G.visible = true; G.position.set(...o.p); G.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); const a = o.open ?? Math.PI; G.userData.L.rotation.z = -(Math.PI - a) / 2; G.userData.R.rotation.z = (Math.PI - a) / 2; G.scale.setScalar(o.s || 1); };
+const setWallet = (G, o) => { G.visible = true; G.position.set(...o.p); G.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); const a = o.open ?? Math.PI; G.userData.L.rotation.z = (Math.PI - a) / 2; G.userData.R.rotation.z = -(Math.PI - a) / 2; G.scale.setScalar(o.s || 1); };
 
 // ---------------- 1) street extras on the luxury downtown (TWX) ----------------
 const PBX = TWX + 3.4, PBZ = 6.55; // red pillar post box on the north sidewalk, next to a lamp
@@ -98,9 +98,70 @@ const DESK = (() => { const G = new THREE.Group(); G.position.set(WD.x, 0, WD.z)
   for (let k = 0; k < 4; k++) add(box(0.22, 0.004, 0.11), M('#f4ecd8'), -0.55, WD.y + 0.01 + k * 0.005, -0.25, G).rotation.y = k * 0.1;
   return G; })();
 const lampD = lamp(WD.x + 0.62, WD.y + 0.35, 0.2, '#ffd08a', 3, 6, 0.4);
-const W1 = mkWallet(); // hero wallet
+
+// ---------------- REALISTIC wallet + coins (overrides the simple ones) ----------------
+// leather: pebbled grain (colour map + matching bump map), darker worn edges, waxed sheen
+const grainCanvas = (w, h, seed, base, dark, light, edge) => { const [c, g] = cv(w, h); const r = R(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < w * h / 26; i++) { const x = r() * w, y = r() * h, s = 1.5 + r() * 3.5; g.fillStyle = r() < 0.5 ? dark : light; g.globalAlpha = 0.18 + r() * 0.22; g.beginPath(); g.ellipse(x, y, s, s * (0.6 + r() * 0.5), r() * 3, 0, 7); g.fill(); }
+  g.globalAlpha = 1; for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(0,0,0,${0.05 + r() * 0.08})`; g.lineWidth = 0.8 + r(); g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 60; y += (r() - 0.5) * 30; g.lineTo(x, y); } g.stroke(); }
+  if (edge) { const gr = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.62); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,8,2,.55)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d8b484'; g.lineWidth = 3.2; g.setLineDash([9, 6]); g.strokeRect(26, 26, w - 52, h - 52); g.setLineDash([]); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 1.5; g.setLineDash([9, 6]); g.strokeRect(27.5, 28.5, w - 52, h - 52); g.setLineDash([]); }
+  return c; };
+const LTEX = (seed, base, dark, light, edge = true) => { const c = grainCanvas(1024, 820, seed, base, dark, light, edge); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const b = grainCanvas(1024, 820, seed, '#808080', '#303030', '#d0d0d0', false); const bt = new THREE.CanvasTexture(b); return [t, bt]; };
+const [LT1, LB1] = LTEX(71, '#5a2c14', '#2a1006', '#8a5030'), [LT2, LB2] = LTEX(72, '#3e1c0c', '#1a0804', '#6a3a20');
+const LEATHER_R = new THREE.MeshPhysicalMaterial({ map: LT1, bumpMap: LB1, bumpScale: 0.6, roughness: 0.5, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#c89a6a'), clearcoat: 0.35, clearcoatRoughness: 0.4, envMapIntensity: 0.5 });
+const LEATHER_RI = new THREE.MeshStandardMaterial({ map: LT2, bumpMap: LB2, bumpScale: 0.5, roughness: 0.6, envMapIntensity: 0.4 });
+const EDGE_R = new THREE.MeshStandardMaterial({ color: '#2a1206', roughness: 0.35 });
+// bank cards / banknotes
+const bankCard = (seed, c1, c2, name) => canvasTex(512, 324, (g) => { const r = R(seed); const gr = g.createLinearGradient(0, 0, 512, 324); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.beginPath(); g.roundRect(0, 0, 512, 324, 26); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.arc(420, 40, 160, 0, 7); g.fill(); ptx(g, name, 30, 48, 34, '#ffffff', 'Arial Black', 'left'); const cg = g.createLinearGradient(40, 110, 120, 170); cg.addColorStop(0, '#f8e0a0'); cg.addColorStop(1, '#b8902a'); g.fillStyle = cg; g.beginPath(); g.roundRect(40, 108, 82, 62, 10); g.fill(); g.strokeStyle = '#8a6a1a'; g.lineWidth = 2; for (const y of [128, 148]) { g.beginPath(); g.moveTo(40, y); g.lineTo(122, y); g.stroke(); }
+  ptx(g, '4021  8890  1352  ' + String(1000 + Math.floor(r() * 8999)), 40, 222, 34, '#f4f4f4', 'Courier New', 'left'); ptx(g, 'H. PEABODY', 40, 280, 26, '#f4f4f4', 'Courier New', 'left'); });
+const noteBill = canvasTex(1024, 440, (g) => { g.fillStyle = '#dfe8d4'; g.fillRect(0, 0, 1024, 440); g.strokeStyle = '#3a5a3a'; g.lineWidth = 10; g.strokeRect(14, 14, 996, 412); g.lineWidth = 2; for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(40,80,50,${0.15})`; g.beginPath(); g.ellipse(512, 220, 80 + k * 6, 40 + k * 3, 0, 0, 7); g.stroke(); }
+  g.fillStyle = '#efe8d8'; g.beginPath(); g.ellipse(512, 220, 120, 150, 0, 0, 7); g.fill(); g.strokeStyle = '#3a5a3a'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#5a6a5a'; g.beginPath(); g.ellipse(500, 200, 60, 74, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(510, 330, 90, 60, 0, 3.14, 0); g.fill();
+  ptx(g, 'CITY RESERVE NOTE', 512, 60, 48, '#2a4a2a', 'Georgia'); ptx(g, '10', 90, 90, 90, '#2a4a2a', 'Georgia'); ptx(g, '10', 934, 350, 90, '#2a4a2a', 'Georgia'); ptx(g, 'TEN DOLLARS', 512, 400, 44, '#2a4a2a', 'Georgia'); ptx(g, 'B 04213977 A', 220, 300, 30, '#2a6a3a', 'Courier New'); });
+const NOTEB = new THREE.MeshStandardMaterial({ map: noteBill, roughness: 0.85, side: THREE.DoubleSide });
+const CARDS = [bankCard(1, '#1a2a6a', '#3a6ad8', 'CITY BANK'), bankCard(2, '#6a1a2a', '#c8384a', 'MERCHANTS'), bankCard(3, '#2a2a2a', '#7a7a7a', 'CLUB CARD')].map((t) => new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.6 }));
+const PVC = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.05, transparent: true, opacity: 0.22, clearcoat: 1, envMapIntensity: 1.2, depthWrite: false });
+// real proportions (metres): bifold 0.112 x 0.09 per leaf, closed thickness ~0.018
+const mkWalletR = () => { const G = new THREE.Group(); PKG.add(G); const W = 0.112, H = 0.09, T = 0.0035;
+  const leaf = (side) => { const P = new THREE.Group(); G.add(P); const cx_ = side * (W / 2 + 0.002);
+    add(box(W, T, H), LEATHER_R, cx_, T / 2, 0, P); add(box(W - 0.002, 0.0012, H - 0.002), EDGE_R, cx_, 0.0004, 0, P);
+    add(box(W * 0.97, 0.0016, H * 0.97), LEATHER_RI, cx_, T + 0.0006, 0, P);
+    const flat = (w, h, mat, x, y, z) => { const m = pplane(w, h, mat, x, y, z, 0, -Math.PI / 2, P); m.rotation.z = Math.PI; m.castShadow = true; return m; };
+    if (side < 0) { // card slots: staggered leather pockets, each card's top edge peeks out (far edge = +z)
+      for (let k = 0; k < 3; k++) { const top = H / 2 - 0.007 - k * 0.013, y = T + 0.0012 + k * 0.0013;
+        flat(0.092, 0.058, CARDS[k], cx_, y, top - 0.029);
+        add(box(W * 0.94, 0.0011, top - 0.009 + H / 2 - 0.004), LEATHER_RI, cx_, y + 0.0007, (top - 0.009 - H / 2 + 0.004) / 2, P); }
+      flat(0.06, 0.012, new THREE.MeshBasicMaterial({ map: canvasTex(256, 52, (g) => { g.fillStyle = '#e0c08a'; g.fillRect(0, 0, 256, 52); ptx(g, 'GENUINE LEATHER', 128, 28, 26, '#6a3a1a', 'Georgia'); }) }), cx_, T + 0.0055, -H / 2 + 0.01); }
+    else { // bill compartment (bills peek out of the top) + front panel with a clear ID window
+      for (let k = 0; k < 4; k++) { const b = flat(0.104, 0.046, NOTEB, cx_ + (k - 1.5) * 0.0015, T + 0.0012 + k * 0.0005, H / 2 - 0.02 - k * 0.0025); b.rotation.z = Math.PI + (k - 1.5) * 0.02; }
+      add(box(W * 0.95, 0.0014, H * 0.68), LEATHER_RI, cx_, T + 0.0042, -H * 0.15, P);
+      flat(0.066, 0.042, tm(idTex, { roughness: 0.35 }), cx_, T + 0.0051, -H * 0.17); add(box(0.07, 0.0004, 0.046), PVC, cx_, T + 0.0056, -H * 0.17, P, false); }
+    return P; };
+  const L = leaf(-1), Rt = leaf(1); add(cyl(0.0035, 0.0035, H * 0.98, 12), LEATHER_R, 0, 0.0018, 0, G).rotation.x = Math.PI / 2; G.userData = { L, R: Rt, W, H }; G.visible = false; return G; };
+// coins: true size, reeded / smooth edges, relief face from a bump map, copper / nickel / brass alloys
+const coinFace = (label, year, alloy) => { const make = (bump) => canvasTex(512, 512, (g) => { const c = 256; const col = bump ? null : alloy;
+    if (bump) { g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, 512, 512); } else { const gr = g.createRadialGradient(170, 150, 20, c, c, 260); gr.addColorStop(0, col[0]); gr.addColorStop(0.55, col[1]); gr.addColorStop(1, col[2]); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+      const r = R(label.length * 7); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.06})`; g.fillRect(r() * 512, r() * 512, 2, 2); } }
+    const hi = bump ? '#e8e8e8' : 'rgba(255,255,255,.35)', lo = bump ? '#303030' : 'rgba(0,0,0,.35)';
+    g.lineWidth = 10; g.strokeStyle = hi; g.beginPath(); g.arc(c, c, 236, 0, 7); g.stroke(); g.strokeStyle = lo; g.lineWidth = 4; g.beginPath(); g.arc(c, c, 228, 0, 7); g.stroke();
+    // profile bust (relief)
+    g.fillStyle = hi; g.beginPath(); g.moveTo(190, 380); g.bezierCurveTo(170, 300, 170, 200, 230, 150); g.bezierCurveTo(290, 110, 350, 150, 345, 210); g.lineTo(362, 250); g.lineTo(342, 262); g.lineTo(348, 290); g.bezierCurveTo(330, 310, 310, 318, 300, 330); g.lineTo(320, 380); g.closePath(); g.fill();
+    g.strokeStyle = lo; g.lineWidth = 3; g.stroke(); for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(250, 190, 30 + k * 9, 3.6, 4.9); g.stroke(); }
+    g.save(); g.translate(c, c); g.font = '900 40px Georgia'; g.fillStyle = hi; g.textAlign = 'center'; const txt0 = 'LIBERTY'; for (let i = 0; i < txt0.length; i++) { g.save(); g.rotate(-0.75 + i * 0.22); g.fillText(txt0[i], 0, -186); g.restore(); } g.restore();
+    g.font = '900 34px Georgia'; g.fillStyle = hi; g.textAlign = 'center'; g.fillText(year, 400, 400); g.font = '900 30px Georgia'; g.fillText(label, 120, 330); });
+  return [make(false), make(true)]; };
+const edgeTex = (alloy, reeded) => canvasTex(512, 16, (g) => { g.fillStyle = alloy[1]; g.fillRect(0, 0, 512, 16); if (reeded) for (let x = 0; x < 512; x += 4) { g.fillStyle = alloy[2]; g.fillRect(x, 0, 2, 16); } });
+const ALLOY = { gold: ['#fff4c0', '#e8b43a', '#8a5a0a'], gold2: ['#fff0b0', '#d8a028', '#7a4a08'], copper: ['#ffcfa0', '#c8743a', '#6a3416'], nickel: ['#f4f2ee', '#b4b2ae', '#5e5c58'], brass: ['#fff2b0', '#d8a838', '#7a5a10'] };
+const COIN_SPECS = [['25¢', 'gold', 0.01213, 0.00175, true], ['10¢', 'gold2', 0.00895, 0.00135, true], ['5¢', 'gold', 0.0106, 0.00195, true], ['1¢', 'gold2', 0.0095, 0.00152, false], ['$1', 'brass', 0.0132, 0.002, true]];
+const COINS_R = COIN_SPECS.map(([lab, al, rad_, th, reed], i) => { const A = ALLOY[al]; const [ft, fb] = coinFace(lab, String(1948 + i), A);
+  const face = new THREE.MeshStandardMaterial({ map: ft, bumpMap: fb, bumpScale: 1.4, metalness: 0.75, roughness: 0.36, envMapIntensity: 0.55 }); const side = new THREE.MeshStandardMaterial({ map: edgeTex(A, reed), metalness: 0.75, roughness: 0.35, envMapIntensity: 0.55 });
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rad_, rad_, th, 48), [side, face, face]); m.castShadow = true; m.receiveShadow = true; m.userData.th = th; PKG.add(m); m.visible = false; return m; });
+
+const W1 = mkWalletR(); // hero wallet (realistic)
 const coinM = [[25, true], [10, true], [5, false], [10, false], [1, false]].map(([v, gd]) => [tm(coinTex(v, gd), { metalness: 0.9, roughness: 0.25, envMapIntensity: 1.3 }), new THREE.MeshStandardMaterial({ color: gd ? '#c8962a' : '#a8acb4', metalness: 1, roughness: 0.3 })]);
-const COINS = coinM.map(([top, side]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.002, 28), [side, top, top]); m.castShadow = true; PKG.add(m); return m; });
+const COINS_OLD = coinM.map(([top, side]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.002, 28), [side, top, top]); m.castShadow = true; PKG.add(m); return m; });
 const PHOTO = pplane(0.075, 0.056, tm(photoTex, { roughness: 0.4 }), 0, 0, 0, 0, -Math.PI / 2); PHOTO.castShadow = true;
 const TICKET = pplane(0.03, 0.045, tm(ticketTex), 0, 0, 0, 0, -Math.PI / 2);
 const IDC = pplane(0.08, 0.05, tm(idTex, { roughness: 0.3 }), 0, 0, 0, 0, -Math.PI / 2);
@@ -239,11 +300,12 @@ Object.assign(PRESET, {
   pkkitchen: { sky: false, cardTint: '#fff2e6', vig: 0.3, hemi: ['#8a88d8', '#3a2a3a', 1.05], key: ['#ffd0a0', 1.2], fog: ['#1a1a30', 0.0], sun: [0.3, 0.85, -0.5], expo: 1.1, sat: 1.15, env: ENV.snow, bloomK: 0.3, thr: 1.1, zones: ['pkkitchen'] },
 });
 // ---------------- per-frame update ----------------
+const COINS = COINS_R; COINS_OLD.forEach((c) => (c.visible = false));
 const pickUpdate = (S, t) => { const P_ = S.pk || {}; W1.visible = false; SOAP.visible = false; MAILBAG.visible = false; KEY1.visible = KEYC.visible = KEY2.visible = false; [PHOTO, TICKET, IDC, NOTEC, NOTEK].forEach((m) => (m.visible = false)); COINS.forEach((c) => (c.visible = false));
   if (P_.wallet) setWallet(W1, P_.wallet);
   const lay = (m, p, rz = 0, ry = 0) => { if (!p) return; m.visible = true; m.position.set(...p); m.rotation.set(-Math.PI / 2, 0, Math.PI + rz); };
   lay(PHOTO, P_.photo, P_.photoR || 0.1); lay(TICKET, P_.ticket, -0.2); lay(IDC, P_.id, 0.05); lay(NOTEC, P_.note, P_.noteR || -0.08); lay(NOTEK, P_.noteK, 0.1);
-  (P_.coins || []).forEach((c, i) => { const m = COINS[i]; if (!m) return; m.visible = true; m.position.set(c[0], c[1], c[2]); m.rotation.set(c[3] || 0, 0, c[4] || 0); });
+  (P_.coins || []).forEach((c, i) => { const m = COINS[i]; if (!m) return; m.visible = true; m.position.set(c[0], c[1] + (m.userData.th || 0) / 2, c[2]); m.rotation.set(c[3] || 0, 0, c[4] || 0); });
   for (const [K, key] of [[KEY1, 'key'], [KEYC, 'keyc'], [KEY2, 'key2']]) { const o = P_[key]; if (!o) continue; K.visible = true; K.position.set(...o.p); K.rotation.set(o.rx ?? -Math.PI / 2, o.ry || 0, o.rz || 0); K.scale.setScalar(o.s || 1); }
   if (P_.soap) { SOAP.visible = true; SOAP.position.set(...P_.soap.p); SOAP.rotation.y = P_.soap.ry || 0; SOAP.userData.imp.visible = !!P_.soap.imp; }
   if (P_.bag) { MAILBAG.visible = true; MAILBAG.position.set(...P_.bag); }

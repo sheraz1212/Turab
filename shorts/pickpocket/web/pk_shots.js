@@ -11,16 +11,16 @@ S_(2, (t, d) => ({ preset: 'pkday', cam: push(t, d, [TX0 - 0.5, 1.55, 5.2], [TX0
     P_('ladyR', TX0 + 1.0, 0.18, 9.6, { expr: 'smile' }, t, [], { crop: true }), P_('gentG', TX0 - 3.2, 0.18, 9.8, { expr: 'calm' }, t, [], { crop: true })] }));
 // 1 macro: 3D wallet half out of the pocket, gloved hand pinching it
 S_(2, (t, d) => ({ preset: 'pkday', cam: push(t, d, [TX0 + 0.35, 1.12, 6.05], [TX0 + 0.33, 1.12, 6.2]), look: [TX0 + 0.25, 1.06, 7.0], fov: 40, minD: 0.3,
-  pk: { wallet: { p: [TX0 + 0.24, 0.92 + Math.min(0.12, t * 0.15), 6.9], open: 0.05, ry: Math.PI / 2, rx: 0.2, s: 1.8 } },
+  pk: { wallet: { p: [TX0 + 0.24, 1.1 + Math.min(0.12, t * 0.15), 6.9], open: 0.05, ry: Math.PI / 2, rx: 0.2, s: 1.8 } },
   actors: [P_('victim', TX0, 0.18, 7.0, { expr: 'smile' }, t, [], { crop: true }), TH(TX0 + 0.62, 0.18, 7.2, { expr: 'smug', L: 'reach', R: 'hang' }, t, [], { crop: true })] }));
 // 2 evening: drops the wallet into the red pillar box on the same luxury street
 S_(2, (t, d) => ({ preset: 'pkeve', cam: push(t, d, [PBX - 1.0, 1.35, PBZ - 2.7], [PBX - 0.8, 1.35, PBZ - 2.4]), look: [PBX + 0.25, 1.25, PBZ], fov: 46,
   actors: [TH(PBX + 0.72, 0.18, PBZ - 0.25, { expr: 'wink', L: 'hang', R: 'reach' }, t, [WAL(1, 1.2)])] }));
 // 3 top-down macro: the wallet comes back complete: coins, family photo, tram ticket, ID, spare key
-S_(2, (t, d) => ({ preset: 'pkdesk', cam: push(t, d, [PKX, DY + 0.9, -0.04], [PKX, DY + 0.82, -0.035]), look: [PKX, DY, 0.0], fov: 40, minD: 0.2,
-  pk: { wallet: { p: [PKX, DY, 0.0], open: Math.PI, ry: Math.PI / 2 }, photo: [PKX - 0.03, DY + 0.002, -0.165], photoR: 0.12, ticket: [PKX + 0.075, DY + 0.002, -0.16], id: [PKX, DY + 0.004, 0.06],
-    coins: [[PKX - 0.06, DY + 0.002, 0.18], [PKX - 0.03, DY + 0.002, 0.2], [PKX + 0.0, DY + 0.002, 0.18], [PKX - 0.045, DY + 0.004, 0.155], [PKX + 0.03, DY + 0.002, 0.205]],
-    key: { p: [PKX + 0.06, DY + 0.003, 0.17], rz: 0.4 } }, actors: [] }));
+S_(2, (t, d) => ({ preset: 'pkdesk', cam: push(t, d, [PKX + 0.01, DY + 0.5, -0.4], [PKX + 0.01, DY + 0.45, -0.36]), look: [PKX, DY, -0.01], fov: 40, minD: 0.2,
+  pk: { wallet: { p: [PKX, DY, 0.03], open: Math.PI }, photo: [PKX + 0.06, DY + 0.002, 0.135], photoR: 0.12, ticket: [PKX - 0.07, DY + 0.002, 0.13],
+    coins: [[PKX - 0.05, DY, -0.075], [PKX - 0.022, DY, -0.088], [PKX + 0.004, DY, -0.072], [PKX - 0.036, DY + 0.0018, -0.07], [PKX + 0.035, DY, -0.085]],
+    key: { p: [PKX + 0.05, DY + 0.002, -0.06], rz: 2.6 } }, actors: [] }));
 // 4 note macro
 S_(2, (t, d) => ({ preset: 'pkdesk', cam: push(t, d, [PKX, DY + 0.32, -0.02], [PKX, DY + 0.29, -0.02]), look: [PKX, DY, 0.0], fov: 40, minD: 0.15, pk: { note: [PKX, DY + 0.002, 0.0], noteR: -0.06 }, actors: [] }));
 // 5 thief at his desk writing the note
