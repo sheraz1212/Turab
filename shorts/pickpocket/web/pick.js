@@ -54,7 +54,7 @@ const mkWallet = (s = 1) => { const G = new THREE.Group(); PKG.add(G); G.scale.s
     else { for (let k = 0; k < 3; k++) { const b = add(box(W * 0.84, 0.0008, H * 0.5), M(['#5aa86a', '#4a985a', '#6ab87a'][k], { roughness: 0.8 }), W / 2, T + 0.002 + k * 0.0009, -H * 0.2 + k * 0.004, P, false); } add(rbox(W * 0.9, 0.003, H * 0.42, 0.001, 2), LEATHER, W / 2, T + 0.005, H * 0.22, P); }
     return P; };
   const L = leaf(-1), Rt = leaf(1); G.userData = { L, R: Rt, W, H }; G.visible = false; return G; };
-const setWallet = (G, o) => { G.visible = true; G.position.set(...o.p); G.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); const a = o.open ?? Math.PI; G.userData.L.rotation.z = (Math.PI - a) / 2; G.userData.R.rotation.z = -(Math.PI - a) / 2; G.scale.setScalar(o.s || 1); };
+const setWallet = (G, o) => { G.visible = true; G.position.set(...o.p); G.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); const a = o.open ?? Math.PI; G.userData.L.rotation.z = -(Math.PI - a) / 2; G.userData.R.rotation.z = (Math.PI - a) / 2; G.scale.setScalar(o.s || 1); };
 
 // ---------------- 1) street extras on the luxury downtown (TWX) ----------------
 const PBX = TWX + 3.4, PBZ = 6.55; // red pillar post box on the north sidewalk, next to a lamp
@@ -126,7 +126,7 @@ const PVC = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.05, 
 // real proportions (metres): bifold 0.112 x 0.09 per leaf, closed thickness ~0.018
 const mkWalletR = () => { const G = new THREE.Group(); PKG.add(G); const W = 0.112, H = 0.09, T = 0.0035;
   const leaf = (side) => { const P = new THREE.Group(); G.add(P); const cx_ = side * (W / 2 + 0.002);
-    add(box(W, T, H), LEATHER_R, cx_, T / 2, 0, P); add(box(W - 0.002, 0.0012, H - 0.002), EDGE_R, cx_, 0.0004, 0, P);
+    add(box(W, T, H), LEATHER_R, cx_, T / 2, 0, P); add(box(W - 0.002, 0.0012, H - 0.002), LEATHER_R, cx_, -0.0002, 0, P);
     add(box(W * 0.97, 0.0016, H * 0.97), LEATHER_RI, cx_, T + 0.0006, 0, P);
     const flat = (w, h, mat, x, y, z) => { const m = pplane(w, h, mat, x, y, z, 0, -Math.PI / 2, P); m.rotation.z = Math.PI; m.castShadow = true; return m; };
     if (side < 0) { // card slots: staggered leather pockets, each card's top edge peeks out (far edge = +z)
@@ -139,7 +139,7 @@ const mkWalletR = () => { const G = new THREE.Group(); PKG.add(G); const W = 0.1
       add(box(W * 0.95, 0.0014, H * 0.68), LEATHER_RI, cx_, T + 0.0042, -H * 0.15, P);
       flat(0.066, 0.042, tm(idTex, { roughness: 0.35 }), cx_, T + 0.0051, -H * 0.17); add(box(0.07, 0.0004, 0.046), PVC, cx_, T + 0.0056, -H * 0.17, P, false); }
     return P; };
-  const L = leaf(-1), Rt = leaf(1); add(cyl(0.0035, 0.0035, H * 0.98, 12), LEATHER_R, 0, 0.0018, 0, G).rotation.x = Math.PI / 2; G.userData = { L, R: Rt, W, H }; G.visible = false; return G; };
+  const L = leaf(-1), Rt = leaf(1); for (const P of [L, Rt]) { const Y0 = T + 0.006; P.children.forEach((c) => (c.position.y -= Y0)); P.position.y = Y0; } add(cyl(0.0035, 0.0035, H * 0.98, 12), LEATHER_R, 0, T + 0.003, 0, G).rotation.x = Math.PI / 2; G.userData = { L, R: Rt, W, H }; G.visible = false; return G; };
 // coins: true size, reeded / smooth edges, relief face from a bump map, copper / nickel / brass alloys
 const coinFace = (label, year, alloy) => { const make = (bump) => canvasTex(512, 512, (g) => { const c = 256; const col = bump ? null : alloy;
     if (bump) { g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, 512, 512); } else { const gr = g.createRadialGradient(170, 150, 20, c, c, 260); gr.addColorStop(0, col[0]); gr.addColorStop(0.55, col[1]); gr.addColorStop(1, col[2]); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
@@ -317,7 +317,7 @@ const KEY2 = mkKey(); // key in the front door lock
 // ---------------- 6) kitchen ----------------
 const KTX = PKX + 200; ZONE = 'pkkitchen';
 const KITCHEN = (() => { const G = new THREE.Group(); G.position.set(KTX, 0, 0); PKG.add(G); const wp = new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (g) => { g.fillStyle = '#5a5aa8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#7a7ac8'; for (let y = 0; y < 256; y += 32) for (let x = (y / 32 % 2) * 16; x < 256; x += 32) { g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } }, 5, 3), roughness: 0.8 });
-  add(box(8, 0.1, 7), pbr('wood_floor_worn', [4, 4], { color: '#8a6a9a' }), 0, -0.05, 0, G); add(box(8, 3.4, 0.12), wp, 0, 1.7, 3, G); for (const s of [-1, 1]) add(box(0.12, 3.4, 7), wp, s * 4, 1.7, 0, G); add(box(8, 0.9, 0.1), M('#f4f0e8'), 0, 0.45, 2.92, G);
+  add(box(8, 0.1, 7), pbr('wood_floor_worn', [4, 4], { color: '#8a6a9a' }), 0, -0.05, 0, G); add(box(8, 0.1, 7), M('#e8e0f0'), 0, 3.45, 0, G); add(box(8, 3.4, 0.12), wp, 0, 1.7, 3, G); for (const s of [-1, 1]) add(box(0.12, 3.4, 7), wp, s * 4, 1.7, 0, G); add(box(8, 0.9, 0.1), M('#f4f0e8'), 0, 0.45, 2.92, G);
   const cloth = new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (g) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#f4f0ea' : '#d8243a'; g.fillRect(x * 32, y * 32, 32, 32); } g.fillStyle = 'rgba(216,36,58,.45)'; for (let k = 0; k < 8; k++) { g.fillRect(k * 32, 0, 32, 256); } }, 2, 2), roughness: 0.85 });
   add(box(1.6, 0.04, 1.1), cloth, 0, 0.82, 0.4, G); for (const s of [-1, 1]) { const f = add(box(1.6, 0.35, 0.02), cloth, 0, 0.66, 0.4 + s * 0.56, G); } for (const s of [-1, 1]) add(box(0.02, 0.35, 1.1), cloth, s * 0.81, 0.66, 0.4, G);
   for (const [x, z] of [[-0.7, 0.0], [0.7, 0.0], [-0.7, 0.85], [0.7, 0.85]]) add(box(0.06, 0.8, 0.06), M('#7a4a2a'), x, 0.4, z, G);
@@ -342,6 +342,19 @@ Object.assign(PRESET, {
 });
 // ---------------- per-frame update ----------------
 const COINS = COINS_D; COINS_OLD.forEach((c) => (c.visible = false));
+// white cotton glove (thief's hand) for the steal macro: palm, four curled fingers, thumb, cuff with seam lines
+const GLOVE = (() => { const G = new THREE.Group(); PKG.add(G); const cot = new THREE.MeshPhysicalMaterial({ color: '#f6f4ee', roughness: 0.85, sheen: 0.8, sheenColor: new THREE.Color('#ffffff'), envMapIntensity: 0.3 }); const seam = M('#c8c4b8');
+  const palm = add(rbox(0.085, 0.095, 0.032, 0.014, 3), cot, 0, 0, 0, G);
+  for (let k = 0; k < 4; k++) { const F = new THREE.Group(); F.position.set(-0.03 + k * 0.02, 0.05, 0); G.add(F); const l1 = add(cyl(0.0085, 0.009, 0.04, 10), cot, 0, 0.02, 0, F); const F2 = new THREE.Group(); F2.position.y = 0.04; F2.rotation.x = 0.9; F.add(F2); add(cyl(0.008, 0.0085, 0.032, 10), cot, 0, 0.016, 0, F2); add(new THREE.SphereGeometry(0.008, 10, 8), cot, 0, 0.032, 0, F2); F.rotation.x = 0.5; }
+  const Th = new THREE.Group(); Th.position.set(0.042, 0.0, 0.006); Th.rotation.z = -0.9; G.add(Th); add(cyl(0.0095, 0.01, 0.045, 10), cot, 0, 0.022, 0, Th); add(new THREE.SphereGeometry(0.0095, 10, 8), cot, 0, 0.045, 0, Th);
+  add(cyl(0.05, 0.046, 0.05, 20), cot, 0, -0.07, 0, G).scale.z = 0.62; for (const y of [-0.055, -0.085]) add(new THREE.TorusGeometry(0.048, 0.0016, 6, 24), seam, 0, y, 0, G).rotation.x = Math.PI / 2;
+  for (let k = 0; k < 3; k++) add(box(0.002, 0.05, 0.002), seam, -0.02 + k * 0.02, 0.0, -0.0165, G);
+  add(cyl(0.056, 0.05, 0.08, 20), M('#c8a060', { roughness: 0.8 }), 0, -0.13, 0, G).scale.z = 0.66; G.visible = false; return G; })();
+const PAPERBIG = pplane(0.5, 0.66, tm(paperTex, { roughness: 0.8, side: THREE.DoubleSide }), 0, -50, 0, 0, 0); PAPERBIG.visible = false;
+// sparkle glint used to point at each item in the wallet
+const GLINT = (() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: canvasTex(256, 256, (g) => { g.clearRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 60); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#ffffff'; for (const a of [0, Math.PI / 2]) { g.save(); g.translate(128, 128); g.rotate(a); g.beginPath(); g.moveTo(-124, 0); g.lineTo(0, -8); g.lineTo(124, 0); g.lineTo(0, 8); g.closePath(); g.fill(); g.restore(); } }), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false }));
+  m.userData.ndSkip = true; m.renderOrder = 9; m.visible = false; scene.add(m); return m; })();
 const pickUpdate = (S, t) => { const P_ = S.pk || {}; W1.visible = false; SOAP.visible = false; MAILBAG.visible = false; KEY1.visible = KEYC.visible = KEY2.visible = false; [PHOTO, TICKET, IDC, NOTEC, NOTEK].forEach((m) => (m.visible = false)); COINS.forEach((c) => (c.visible = false));
   if (P_.wallet) setWallet(W1, P_.wallet);
   const lay = (m, p, rz = 0, ry = 0) => { if (!p) return; m.visible = true; m.position.set(...p); m.rotation.set(-Math.PI / 2, 0, Math.PI + rz); };
@@ -350,6 +363,9 @@ const pickUpdate = (S, t) => { const P_ = S.pk || {}; W1.visible = false; SOAP.v
   for (const [K, key] of [[KEY1, 'key'], [KEYC, 'keyc'], [KEY2, 'key2']]) { const o = P_[key]; if (!o) continue; K.visible = true; K.position.set(...o.p); K.rotation.set(o.rx ?? -Math.PI / 2, o.ry || 0, o.rz || 0); K.scale.setScalar(o.s || 1); }
   if (P_.soap) { SOAP.visible = true; SOAP.position.set(...P_.soap.p); SOAP.rotation.y = P_.soap.ry || 0; SOAP.userData.imp.visible = !!P_.soap.imp; }
   if (P_.bag) { MAILBAG.visible = true; MAILBAG.position.set(...P_.bag); }
-  if (P_.chalk !== undefined) drawChalk(P_.chalk);
+  PAPERBIG.visible = !!P_.paper; if (P_.paper) { PAPERBIG.position.set(...P_.paper.p); PAPERBIG.rotation.set(P_.paper.rx || 0, P_.paper.ry || 0, P_.paper.rz || 0); }
+  GLOVE.visible = !!P_.glove; if (P_.glove) { const o = P_.glove; GLOVE.position.set(...o.p); GLOVE.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); GLOVE.scale.setScalar(o.s || 1); }
+  GLINT.visible = !!P_.glint; if (P_.glint) { const [x, y, z, s0, k0] = P_.glint; GLINT.position.set(x, y, z); GLINT.quaternion.copy(camera.quaternion); const pulse = Math.sin(Math.min(1, k0 ?? 1) * Math.PI); GLINT.scale.setScalar(s0 * (0.3 + pulse)); GLINT.rotateZ(t * 2); GLINT.material.opacity = pulse; }
+  CHALK.visible = P_.chalk !== undefined; if (P_.chalk !== undefined) drawChalk(P_.chalk);
   STEAM.forEach((g, i) => { const k = (t * 0.6 + i / 3) % 1; g.position.set(PSX + 0.95 + Math.sin(t * 3 + i) * 0.03, 1.08 + k * 0.4, 0.85); g.material.opacity = 0.35 * (1 - k); g.scale.setScalar(0.1 + k * 0.15); });
 };

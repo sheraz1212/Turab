@@ -1,0 +1,396 @@
+{
+ "duration": 65.436735,
+ "frames30": 1963,
+ "source": "silence-align (cost 1.98)",
+ "segments": [
+  [
+   0.0,
+   0.674036
+  ],
+  [
+   0.807007,
+   2.0519
+  ],
+  [
+   2.58125,
+   3.29122
+  ],
+  [
+   3.46959,
+   4.39982
+  ],
+  [
+   4.81946,
+   5.85063
+  ],
+  [
+   6.03333,
+   6.78243
+  ],
+  [
+   6.98957,
+   7.89073
+  ],
+  [
+   8.36424,
+   9.92662
+  ],
+  [
+   10.2925,
+   10.9059
+  ],
+  [
+   11.1747,
+   11.8837
+  ],
+  [
+   12.6177,
+   13.6286
+  ],
+  [
+   13.9687,
+   15.3885
+  ],
+  [
+   16.1629,
+   19.242
+  ],
+  [
+   19.7764,
+   21.2388
+  ],
+  [
+   21.5191,
+   22.689
+  ],
+  [
+   22.9428,
+   24.1087
+  ],
+  [
+   25.1975,
+   25.6026
+  ],
+  [
+   25.8132,
+   28.9037
+  ],
+  [
+   29.1177,
+   30.2695
+  ],
+  [
+   30.694,
+   32.0768
+  ],
+  [
+   32.4203,
+   33.1955
+  ],
+  [
+   33.5379,
+   34.3601
+  ],
+  [
+   34.7176,
+   35.0595
+  ],
+  [
+   35.1892,
+   36.3933
+  ],
+  [
+   36.7252,
+   38.2706
+  ],
+  [
+   38.6432,
+   39.6714
+  ],
+  [
+   39.9249,
+   40.9567
+  ],
+  [
+   41.2262,
+   42.1856
+  ],
+  [
+   42.4747,
+   44.0348
+  ],
+  [
+   44.342,
+   45.5065
+  ],
+  [
+   45.7064,
+   46.6036
+  ],
+  [
+   47.0249,
+   48.1652
+  ],
+  [
+   49.0348,
+   49.3784
+  ],
+  [
+   49.6418,
+   50.8192
+  ],
+  [
+   51.1115,
+   52.5253
+  ],
+  [
+   52.8417,
+   54.4783
+  ],
+  [
+   55.098,
+   56.839
+  ],
+  [
+   57.0327,
+   57.6397
+  ],
+  [
+   57.8238,
+   59.2987
+  ],
+  [
+   59.7021,
+   61.887
+  ],
+  [
+   62.2113,
+   63.1166
+  ],
+  [
+   63.4269,
+   64.3432
+  ],
+  [
+   64.584,
+   65.0505
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Every morning,",
+   "s": 0.0,
+   "e": 0.674
+  },
+  {
+   "text": "this pickpocket stole a wallet.",
+   "s": 0.807,
+   "e": 2.052
+  },
+  {
+   "text": "And every evening,",
+   "s": 2.581,
+   "e": 3.291
+  },
+  {
+   "text": "he mailed it right back.",
+   "s": 3.47,
+   "e": 4.4
+  },
+  {
+   "text": "Not one coin missing.",
+   "s": 4.819,
+   "e": 5.851
+  },
+  {
+   "text": "Not one photo.",
+   "s": 6.033,
+   "e": 6.782
+  },
+  {
+   "text": "Not even the bus ticket.",
+   "s": 6.99,
+   "e": 7.891
+  },
+  {
+   "text": "Just a little card tucked inside:",
+   "s": 8.364,
+   "e": 9.927
+  },
+  {
+   "text": "\"Found this.",
+   "s": 10.293,
+   "e": 10.906
+  },
+  {
+   "text": "Be more careful.\"",
+   "s": 11.175,
+   "e": 11.884
+  },
+  {
+   "text": "The newspapers loved him.",
+   "s": 12.618,
+   "e": 13.629
+  },
+  {
+   "text": "They called him the Gentleman Thief.",
+   "s": 13.969,
+   "e": 15.389
+  },
+  {
+   "text": "Down at the police station, the chief nearly spilled his coffee laughing.",
+   "s": 16.163,
+   "e": 19.242
+  },
+  {
+   "text": "\"A thief who returns everything?",
+   "s": 19.776,
+   "e": 21.239
+  },
+  {
+   "text": "That's not a crime, boys.",
+   "s": 21.519,
+   "e": 22.689
+  },
+  {
+   "text": "That's a delivery service!\"",
+   "s": 22.943,
+   "e": 24.109
+  },
+  {
+   "text": "Soon,",
+   "s": 25.198,
+   "e": 25.603
+  },
+  {
+   "text": "people strolled through the market with wallets sticking out of their pockets,",
+   "s": 25.813,
+   "e": 28.904
+  },
+  {
+   "text": "just hoping to get a card.",
+   "s": 29.118,
+   "e": 30.27
+  },
+  {
+   "text": "One hundred wallets came back.",
+   "s": 30.694,
+   "e": 32.077
+  },
+  {
+   "text": "Then two hundred.",
+   "s": 32.42,
+   "e": 33.196
+  },
+  {
+   "text": "Then three hundred.",
+   "s": 33.538,
+   "e": 34.36
+  },
+  {
+   "text": "Then,",
+   "s": 34.718,
+   "e": 35.059
+  },
+  {
+   "text": "one quiet Sunday night,",
+   "s": 35.189,
+   "e": 36.393
+  },
+  {
+   "text": "three hundred homes were robbed.",
+   "s": 36.725,
+   "e": 38.271
+  },
+  {
+   "text": "All at the same time.",
+   "s": 38.643,
+   "e": 39.671
+  },
+  {
+   "text": "No smashed windows.",
+   "s": 39.925,
+   "e": 40.957
+  },
+  {
+   "text": "No kicked-in doors.",
+   "s": 41.226,
+   "e": 42.186
+  },
+  {
+   "text": "Every lock opened with its own key.",
+   "s": 42.475,
+   "e": 44.035
+  },
+  {
+   "text": "And on every kitchen table,",
+   "s": 44.342,
+   "e": 45.507
+  },
+  {
+   "text": "the same little card:",
+   "s": 45.706,
+   "e": 46.604
+  },
+  {
+   "text": "\"Told you to be more careful.\"",
+   "s": 47.025,
+   "e": 48.165
+  },
+  {
+   "text": "You see,",
+   "s": 49.035,
+   "e": 49.378
+  },
+  {
+   "text": "he never cared about the money.",
+   "s": 49.642,
+   "e": 50.819
+  },
+  {
+   "text": "Every wallet had a home address.",
+   "s": 51.111,
+   "e": 52.525
+  },
+  {
+   "text": "And almost every one had a spare key.",
+   "s": 52.842,
+   "e": 54.478
+  },
+  {
+   "text": "He pressed each key into a bar of soap,",
+   "s": 55.098,
+   "e": 56.839
+  },
+  {
+   "text": "made a copy,",
+   "s": 57.033,
+   "e": 57.64
+  },
+  {
+   "text": "and mailed the wallet back by dinner.",
+   "s": 57.824,
+   "e": 59.299
+  },
+  {
+   "text": "Nothing was missing, so nobody changed their locks.",
+   "s": 59.702,
+   "e": 61.887
+  },
+  {
+   "text": "Three hundred wallets.",
+   "s": 62.211,
+   "e": 63.117
+  },
+  {
+   "text": "Three hundred keys.",
+   "s": 63.427,
+   "e": 64.343
+  },
+  {
+   "text": "One night.",
+   "s": 64.584,
+   "e": 65.05
+  }
+ ]
+}
