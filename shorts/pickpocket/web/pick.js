@@ -159,6 +159,47 @@ const COINS_R = COIN_SPECS.map(([lab, al, rad_, th, reed], i) => { const A = ALL
   const face = new THREE.MeshStandardMaterial({ map: ft, bumpMap: fb, bumpScale: 1.4, metalness: 0.75, roughness: 0.36, envMapIntensity: 0.55 }); const side = new THREE.MeshStandardMaterial({ map: edgeTex(A, reed), metalness: 0.75, roughness: 0.35, envMapIntensity: 0.55 });
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rad_, rad_, th, 48), [side, face, face]); m.castShadow = true; m.receiveShadow = true; m.userData.th = th; PKG.add(m); m.visible = false; return m; });
 
+// ---------------- DETAILED gold coins: lathe body (raised rim, recessed field, bevelled edge) + engraved face discs ----------------
+const coinArt = (label, year, alloy, seed, bump) => canvasTex(1024, 1024, (g) => { const c = 512, r = R(seed);
+  const base = bump ? null : alloy; const HI = bump ? '#ffffff' : alloy[0], MID = bump ? '#909090' : alloy[1], LO = bump ? '#202020' : alloy[2];
+  // field: brushed metal with soft radial sheen
+  if (bump) { g.fillStyle = '#808080'; g.fillRect(0, 0, 1024, 1024); } else { const gr = g.createRadialGradient(360, 300, 40, c, c, 560); gr.addColorStop(0, alloy[0]); gr.addColorStop(0.5, alloy[1]); gr.addColorStop(1, alloy[2]); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '255,250,220'},${r() * 0.05})`; g.fillRect(r() * 1024, r() * 1024, 1 + r() * 3, 1); } }
+  // embossed helper: draws a shape 3 times (shadow offset, highlight offset, face) for a raised look
+  const emboss = (fn) => { g.save(); g.translate(5, 6); g.fillStyle = LO; g.strokeStyle = LO; fn(); g.restore(); g.save(); g.translate(-3, -3); g.fillStyle = HI; g.strokeStyle = HI; fn(); g.restore(); g.fillStyle = bump ? '#d0d0d0' : MID; g.strokeStyle = bump ? '#d0d0d0' : MID; fn(); };
+  // inner bead ring + rim line
+  g.lineWidth = 6; emboss(() => { g.beginPath(); g.arc(c, c, 462, 0, 7); g.stroke(); });
+  for (let k = 0; k < 120; k++) { const a = k / 120 * Math.PI * 2; emboss(() => { g.beginPath(); g.arc(c + Math.cos(a) * 440, c + Math.sin(a) * 440, 5, 0, 7); g.fill(); }); }
+  // profile bust facing left, with hair waves, laurel and neck truncation
+  emboss(() => { g.beginPath(); g.moveTo(400, 720); g.bezierCurveTo(360, 620, 350, 470, 420, 380); g.bezierCurveTo(470, 300, 590, 280, 640, 340); g.bezierCurveTo(680, 380, 690, 430, 676, 470); g.lineTo(706, 520); g.lineTo(672, 534); g.lineTo(684, 566);
+    g.lineTo(664, 580); g.bezierCurveTo(668, 610, 640, 630, 610, 640); g.lineTo(640, 720); g.closePath(); g.fill(); });
+  g.lineWidth = 5; g.strokeStyle = LO; for (let k = 0; k < 7; k++) { g.beginPath(); g.arc(510, 420, 50 + k * 16, 3.5, 4.8); g.stroke(); }
+  g.strokeStyle = HI; g.lineWidth = 3; for (let k = 0; k < 7; k++) { g.beginPath(); g.arc(507, 417, 50 + k * 16, 3.5, 4.8); g.stroke(); }
+  for (let k = 0; k < 8; k++) { const x = 470 + k * 22, y = 340 + Math.sin(k) * 8; emboss(() => { g.beginPath(); g.ellipse(x, y, 16, 7, -0.5 + k * 0.12, 0, 7); g.fill(); }); }
+  g.strokeStyle = LO; g.lineWidth = 4; g.beginPath(); g.moveTo(642, 452); g.lineTo(660, 456); g.stroke(); g.beginPath(); g.arc(606, 470, 10, 0, 7); g.stroke();
+  // lettering around the rim
+  const arcText = (txt0, rad_, a0, step, size, inv) => { g.save(); g.translate(c, c); g.font = `900 ${size}px Georgia`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let i = 0; i < txt0.length; i++) { g.save(); g.rotate(a0 + i * step); g.translate(0, inv ? rad_ : -rad_); if (inv) g.rotate(Math.PI); emboss(() => g.fillText(txt0[i], 0, 0)); g.restore(); } g.restore(); };
+  arcText('LIBERTY', 360, -0.82, 0.27, 86, false); arcText('UNITED CITY', 372, 1.35, -0.25, 58, true);
+  for (let k = 0; k < 7; k++) { const a = -2.35 + k * 0.12; emboss(() => { g.save(); g.translate(c + Math.cos(a) * 370, c + Math.sin(a) * 370); g.beginPath(); for (let q = 0; q < 10; q++) { const rr = q % 2 ? 9 : 22, aa = q / 10 * Math.PI * 2; g.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } g.closePath(); g.fill(); g.restore(); }); }
+  g.font = '900 64px Georgia'; g.textAlign = 'center'; emboss(() => g.fillText(year, 770, 760)); g.font = '900 80px Georgia'; emboss(() => g.fillText(label, 250, 640));
+  if (!bump) { const sh = g.createLinearGradient(200, 150, 800, 900); sh.addColorStop(0, 'rgba(255,255,240,.18)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.18)'); g.fillStyle = sh; g.fillRect(0, 0, 1024, 1024); } });
+const reedTex = (alloy, reeded) => canvasTex(1024, 32, (g) => { const gr = g.createLinearGradient(0, 0, 0, 32); gr.addColorStop(0, alloy[0]); gr.addColorStop(0.5, alloy[1]); gr.addColorStop(1, alloy[2]); g.fillStyle = gr; g.fillRect(0, 0, 1024, 32); if (reeded) for (let x = 0; x < 1024; x += 6) { g.fillStyle = alloy[2]; g.fillRect(x, 0, 2, 32); g.fillStyle = 'rgba(255,255,230,.5)'; g.fillRect(x + 2, 0, 1, 32); } });
+const mkCoinD = (lab, al, rad_, th, reed, i) => { const A = ALLOY[al]; const G = new THREE.Group(); PKG.add(G); G.visible = false;
+  const body = new THREE.MeshStandardMaterial({ color: A[1], metalness: 0.85, roughness: 0.3, envMapIntensity: 0.6, side: THREE.DoubleSide });
+  const edge = new THREE.MeshStandardMaterial({ map: reedTex(A, reed), metalness: 0.85, roughness: 0.32, envMapIntensity: 0.6 });
+  // edge band (cylinder side only) + raised rim rings (lathe) on both faces
+  const ed = new THREE.Mesh(new THREE.CylinderGeometry(rad_, rad_, th * 0.86, 64, 1, true), edge); ed.castShadow = true; G.add(ed);
+  const prof = [[rad_ * 0.84, th * 0.36], [rad_ * 0.9, th * 0.5], [rad_ * 0.975, th * 0.5], [rad_, th * 0.43]].map(([x, y]) => new THREE.Vector2(x, y));
+  for (const s of [1, -1]) { const lg = new THREE.LatheGeometry(prof, 64); const m = new THREE.Mesh(lg, body); m.scale.y = s; m.visible = s > 0; m.castShadow = true; G.add(m);
+    const ft = coinArt(lab, String(1948 + i), A, 40 + i, false), fb = coinArt(lab, String(1948 + i), A, 40 + i, true);
+    for (const tx of [ft, fb]) { tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(-1, -1); tx.offset.set(1, 1); tx.needsUpdate = true; }
+    const fm = new THREE.MeshStandardMaterial({ map: ft, bumpMap: fb, bumpScale: 2.0, metalness: 0.8, roughness: 0.34, envMapIntensity: 0.6 });
+    const f = new THREE.Mesh(new THREE.CircleGeometry(rad_ * 0.86, 64), fm); f.rotation.x = -s * Math.PI / 2; f.position.y = s * th * 0.36; f.rotation.z = s > 0 ? Math.PI : 0; f.receiveShadow = true; G.add(f); }
+  G.userData.th = th; return G; };
+const COINS_D = COIN_SPECS.map(([lab, al, rad_, th, reed], i) => mkCoinD(lab, al, rad_, th, reed, i));
+COINS_R.forEach((c) => (c.visible = false));
+
 const W1 = mkWalletR(); // hero wallet (realistic)
 const coinM = [[25, true], [10, true], [5, false], [10, false], [1, false]].map(([v, gd]) => [tm(coinTex(v, gd), { metalness: 0.9, roughness: 0.25, envMapIntensity: 1.3 }), new THREE.MeshStandardMaterial({ color: gd ? '#c8962a' : '#a8acb4', metalness: 1, roughness: 0.3 })]);
 const COINS_OLD = coinM.map(([top, side]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.002, 28), [side, top, top]); m.castShadow = true; PKG.add(m); return m; });
@@ -300,7 +341,7 @@ Object.assign(PRESET, {
   pkkitchen: { sky: false, cardTint: '#fff2e6', vig: 0.3, hemi: ['#8a88d8', '#3a2a3a', 1.05], key: ['#ffd0a0', 1.2], fog: ['#1a1a30', 0.0], sun: [0.3, 0.85, -0.5], expo: 1.1, sat: 1.15, env: ENV.snow, bloomK: 0.3, thr: 1.1, zones: ['pkkitchen'] },
 });
 // ---------------- per-frame update ----------------
-const COINS = COINS_R; COINS_OLD.forEach((c) => (c.visible = false));
+const COINS = COINS_D; COINS_OLD.forEach((c) => (c.visible = false));
 const pickUpdate = (S, t) => { const P_ = S.pk || {}; W1.visible = false; SOAP.visible = false; MAILBAG.visible = false; KEY1.visible = KEYC.visible = KEY2.visible = false; [PHOTO, TICKET, IDC, NOTEC, NOTEK].forEach((m) => (m.visible = false)); COINS.forEach((c) => (c.visible = false));
   if (P_.wallet) setWallet(W1, P_.wallet);
   const lay = (m, p, rz = 0, ry = 0) => { if (!p) return; m.visible = true; m.position.set(...p); m.rotation.set(-Math.PI / 2, 0, Math.PI + rz); };

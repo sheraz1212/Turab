@@ -1,6 +1,6 @@
 
 // ===================== THE GENTLEMAN THIEF (test shots) =====================
-const TX0 = 10000, PKX = 20000, PSX = PKX + 60, KWX = PKX + 120, KTX = PKX + 200, SBX = PKX + 300, HSX = SBX + 2, HSZ = -6, PBX = TX0 + 3.4, PBZ = 6.55, DY = 0.842;
+const TX0 = 10000, PKX = 20000, PSX = PKX + 60, KWX = PKX + 120, KTX = PKX + 200, SBX = PKX + 300, HSX = SBX + 2, HSZ = -6, PBX = TX0 + 3.4, PBZ = 6.55, DY = 0.8315;
 const TH = (x, y, z, o, t, props = [], extra = {}) => J('thief', x, y, z, { look: -0.7, ...o }, props, t, extra);
 const P_ = (who, x, y, z, o, t, props = [], extra = {}) => J(who, x, y, z, o, props, t, extra);
 const WAL = (hand = 1, rot) => ({ kind: 'wallet', hand, rot });
@@ -52,4 +52,7 @@ S_(2, (t, d) => ({ preset: 'pkdesk', cam: push(t, d, [PKX + 0.02, DY + 0.25, -0.
 // 14 the key wall
 S_(2, (t, d) => ({ preset: 'pkhide', cam: push(t, d, [KWX - 0.4, 1.8, 0.6], [KWX - 0.3, 1.8, 0.9]), look: [KWX + 0.1, 2.0, 3.3], fov: 48,
   actors: [TH(KWX + 0.75, 0, 2.3, { expr: 'smug', L: 'hip', R: 'hang' }, t)] }));
+// 15 coin macro: low 3/4 view across the golden coins next to the wallet
+S_(2, (t, d) => ({ preset: 'pkdesk', cam: push(t, d, [PKX - 0.035, DY + 0.06, -0.15], [PKX - 0.03, DY + 0.055, -0.135]), look: [PKX - 0.015, DY + 0.004, -0.08], fov: 40, minD: 0.04,
+  pk: { wallet: { p: [PKX, DY, 0.03], open: Math.PI }, coins: [[PKX - 0.05, DY, -0.075], [PKX - 0.022, DY, -0.088], [PKX + 0.004, DY, -0.072], [PKX - 0.036, DY + 0.0018, -0.07, 0.08, 0], [PKX + 0.03, DY, -0.09]], key: { p: [PKX + 0.05, DY + 0.002, -0.06], rz: 2.6 } }, actors: [] }));
 export const TOTAL = Math.ceil(TT * FPS); const THUMB = {};
