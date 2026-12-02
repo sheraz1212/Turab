@@ -206,8 +206,42 @@ const mkBus = (name) => { const G = new THREE.Group(); scene.add(G); G.visible =
   PL(3.0, 0.55, MT(canvasTex(512, 96, (g) => { const gr = g.createLinearGradient(0, 0, 512, 0); gr.addColorStop(0, '#2a1a4a'); gr.addColorStop(1, '#6a2a8a'); g.fillStyle = gr; g.fillRect(0, 0, 512, 96); ctx_(g, 'LCITY MUSEUM - OPEN LATE', 256, 50, 34, '#ffffff', 'Arial Black'); })), -1.5, 2.75, 1.27, 0, 0, G);
   const W = []; for (const [x, s] of [[3.6, 1], [3.6, -1], [-3.2, 1], [-3.2, -1]]) { const w = wheelM(0.52, 0.3); w.position.set(x, 0.52, s * 1.12); if (s < 0) w.rotation.y = Math.PI; G.add(w); W.push(w); }
   G.userData = { W, wr: 0.52, type: 'bus', len: 11.2 }; VEH[name] = G; vlist.push(G); return G; };
-mkVeh('teal', 'hatch', '#1a8a9a', 'LK21 TEA'); mkVeh('yellow', 'hatch', '#f2b81a', 'YL70 SUN'); mkVeh('red', 'hatch', '#d8202a', 'RD19 CAR'); mkVeh('cab', 'cab', '#141418', 'TX67 CAB'); mkVeh('cab2', 'cab', '#141418', 'TX68 CAB');
-mkVeh('white', 'van', '#f4f4f2', 'VN22 WHT'); mkVeh('suvB', 'suv', '#1e3a7a', 'BL23 SUV'); mkVeh('suvG', 'suv', '#6a7078', 'GR20 SUV'); mkVeh('sedS', 'sedan', '#c8ccd4', 'SL72 EVX'); mkVeh('sedW', 'sedan', '#6a1426', 'WN71 LUX'); mkVeh('green', 'hatch', '#2a8a4a', 'GN18 ECO'); mkVeh('orange', 'suv', '#e8641e', 'OR22 SUV');
+
+// ---------------- imported CC0 cars (Kenney Car Kit) re-materialised: glossy clearcoat paint, tinted reflective glass, glowing lights ----------------
+const KC = {}; const KMAP = { hatch: 'hatchback-sports', suv: 'suv-luxury', sedan: 'sedan-sports', cab: 'taxi', van: 'van', sedan2: 'sedan', suv2: 'suv', delivery: 'delivery' };
+await Promise.all([...new Set(Object.values(KMAP))].map((n) => new Promise((res) => loader.load(`kcars/${n}.glb`, (g) => { KC[n] = g.scene; res(); }, undefined, (e) => { console.log('kcar fail ' + n + ' ' + e); res(); }))));
+// read the shared colour atlas so every triangle can be classified as paint / glass / light / trim
+const KPIX = (() => { let img = null; for (const n in KC) KC[n].traverse((o) => { if (!img && o.isMesh && o.material.map) img = o.material.map.image; }); if (!img) return null; const [c, g] = cv(img.width, img.height); g.drawImage(img, 0, 0); return { d: g.getImageData(0, 0, img.width, img.height).data, w: img.width, h: img.height }; })();
+const kclass = (r, g, b) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (b - r > 15 && mn > 170) return 'glass'; if (mn > 225) return 'light'; if (mx - mn > 55) return (r > 200 && g < 90 && b < 90) ? 'tail' : 'paint'; return 'trim'; };
+const KGEO = {}; // per model: body geometry split into groups [paint, glass, light, tail, trim]
+const kbody = (n) => { if (KGEO[n]) return KGEO[n]; let body = null; KC[n].traverse((o) => { if (o.isMesh && o.name === 'body') body = o; }); if (!body) KC[n].traverse((o) => { if (!body && o.isMesh && !/wheel/.test(o.name)) body = o; });
+  const g0 = body.geometry.index ? body.geometry.toNonIndexed() : body.geometry.clone(); const P = g0.attributes.position, UV = g0.attributes.uv, N = g0.attributes.normal; const order = ['paint', 'glass', 'light', 'tail', 'trim']; const bins = order.map(() => []);
+  for (let i = 0; i < P.count; i += 3) { const u = (UV.getX(i) + UV.getX(i + 1) + UV.getX(i + 2)) / 3, v = (UV.getY(i) + UV.getY(i + 1) + UV.getY(i + 2)) / 3; const px = Math.min(KPIX.w - 1, Math.max(0, Math.floor(u * KPIX.w))), py = Math.min(KPIX.h - 1, Math.max(0, Math.floor(v * KPIX.h))); const k = (py * KPIX.w + px) * 4;
+    bins[order.indexOf(kclass(KPIX.d[k], KPIX.d[k + 1], KPIX.d[k + 2]))].push(i); }
+  const pos = [], nor = [], uv = []; const g = new THREE.BufferGeometry(); let start = 0;
+  bins.forEach((b, gi) => { for (const i of b) for (let q = 0; q < 3; q++) { pos.push(P.getX(i + q), P.getY(i + q), P.getZ(i + q)); nor.push(N.getX(i + q), N.getY(i + q), N.getZ(i + q)); uv.push(UV.getX(i + q), UV.getY(i + q)); } g.addGroup(start, b.length * 3, gi); start += b.length * 3; });
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  body.updateWorldMatrix(true, false); g.applyMatrix4(body.matrixWorld); try { const cg = BufferGeometryUtils.toCreasedNormals(g.clone(), Math.PI / 5); if (cg.attributes.normal.count === g.attributes.normal.count) g.setAttribute('normal', cg.attributes.normal); } catch (e) { console.log('crease fail ' + e); }
+  KGEO[n] = { g, tex: body.material.map }; return KGEO[n]; };
+const KS = 1.72; // Kenney units -> metres
+const mkVehK = (name, type, col, plate = 'LD24 XYZ') => { const n = KMAP[type]; if (!KC[n] || !KPIX) return null; const G = new THREE.Group(); scene.add(G); G.visible = false;
+  const I = new THREE.Group(); I.rotation.y = Math.PI / 2; I.scale.setScalar(KS); G.add(I); // Kenney cars face +z; ours face +x
+  const { g, tex } = kbody(n); const paint = paintCar(col, { envMapIntensity: 0.6, clearcoat: 1, clearcoatRoughness: 0.04, roughness: 0.22, metalness: 0.25 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: '#16202c', roughness: 0.04, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5, transparent: true, opacity: 0.9 });
+  const light = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.1, 2.1, 1.9) }), tail = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 0.12, 0.1) });
+  const trim = new THREE.MeshStandardMaterial({ color: '#2a2c32', roughness: 0.35, metalness: 0.5, envMapIntensity: 0.9 });
+  const body = new THREE.Mesh(g, [paint, glass, light, tail, trim]); body.castShadow = true; body.receiveShadow = true; I.add(body);
+  // wheels (spin about their own axle)
+  const W = []; let wr = 0.36; KC[n].traverse((o) => { if (o.isMesh && /wheel/.test(o.name)) { o.updateWorldMatrix(true, false); const m = new THREE.Mesh(o.geometry, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0.4, envMapIntensity: 0.9 })); const pv = new THREE.Group(); const p = new THREE.Vector3(); o.getWorldPosition(p); pv.position.copy(p); const q = new THREE.Quaternion(); o.getWorldQuaternion(q); pv.quaternion.copy(q); pv.userData.sgn = new THREE.Vector3(1, 0, 0).applyQuaternion(q).x >= 0 ? 1 : -1; I.add(pv);
+      o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; const c = new THREE.Vector3(); bb.getCenter(c); m.position.copy(c).multiplyScalar(-1); pv.add(m); pv.userData.spinX = true; wr = (bb.max.y - bb.min.y) / 2 * KS; m.castShadow = true; W.push({ children: [pv], isK: true, sgn: pv.userData.sgn }); } });
+  // UK plates front (white) and rear (yellow)
+  const bb = new THREE.Box3().setFromObject(I); const L = bb.max.x - bb.min.x; const PLT = (t, y) => { const p = PL(0.52, 0.11, MT(plateTex(plate, y)), 0, 0.42, 0, 0, 0, G); return p; };
+  const pf = PLT(plate, false); pf.position.set(bb.max.x + 0.01, 0.45, 0); pf.rotation.y = Math.PI / 2; const pr = PLT(plate, true); pr.position.set(bb.min.x - 0.01, 0.5, 0); pr.rotation.y = -Math.PI / 2;
+  G.userData = { W, wr, type, len: L, glass }; VEH[name] = G; vlist.push(G); return G; };
+
+const mkV = (...a) => mkVehK(...a) || mkVeh(...a);
+mkV('teal', 'hatch', '#1a8a9a', 'LK21 TEA'); mkV('yellow', 'hatch', '#f2b81a', 'YL70 SUN'); mkV('red', 'hatch', '#d8202a', 'RD19 CAR'); mkV('cab', 'cab', '#141418', 'TX67 CAB'); mkV('cab2', 'cab', '#141418', 'TX68 CAB');
+mkV('white', 'van', '#f4f4f2', 'VN22 WHT'); mkV('suvB', 'suv', '#1e3a7a', 'BL23 SUV'); mkV('suvG', 'suv', '#6a7078', 'GR20 SUV'); mkV('sedS', 'sedan', '#c8ccd4', 'SL72 EVX'); mkV('sedW', 'sedan', '#6a1426', 'WN71 LUX'); mkV('green', 'hatch', '#2a8a4a', 'GN18 ECO'); mkV('orange', 'suv', '#e8641e', 'OR22 SUV');
 mkBus('bus');
 
 // ---------------- supermarket parking lot (PLX) ----------------
@@ -229,7 +263,7 @@ const PARK = (() => { const G = new THREE.Group(); G.position.set(PLX, 0, 0); sc
   for (let k = -3; k <= 3; k++) for (const z of [-9, 11]) { add(cyl(0.08, 0.1, 8, 8), LAMPM, k * 16, 4, z, G); add(rbox(0.4, 0.15, 1.2, 0.05), LAMPM, k * 16, 8, z, G); }
   return G; })();
 const PARKED = []; { const r = R(88); const cols = ['#d8202a', '#1a8a9a', '#f2b81a', '#f4f4f2', '#141418', '#1e3a7a', '#6a7078', '#2a8a4a', '#c8ccd4', '#e8641e', '#6a1426', '#3a5ab8']; const types = ['hatch', 'suv', 'sedan', 'hatch', 'van'];
-  let i = 0; for (const row of [-14, -4, 6, 16]) for (let k = -9; k <= 9; k++) { if (r() < 0.3 || (Math.abs(k) < 2 && row === 6)) continue; const name = 'park' + i++; const v = mkVeh(name, types[Math.floor(r() * 5)], cols[Math.floor(r() * cols.length)], 'PK' + (10 + i) + ' ' + ['ABC', 'XYZ', 'MKT', 'SHP'][i % 4]); v.visible = true; v.position.set(PLX + k * 2.7 + 1.35, 0, row + (r() < 0.5 ? 0.3 : -0.3)); v.rotation.y = (row === -4 || row === 16 ? -1 : 1) * Math.PI / 2; v.userData.parked = true; PARKED.push(v); } }
+  let i = 0; for (const row of [-14, -4, 6, 16]) for (let k = -9; k <= 9; k++) { if (r() < 0.3 || (Math.abs(k) < 2 && row === 6)) continue; const name = 'park' + i++; const v = mkV(name, types[Math.floor(r() * 5)], cols[Math.floor(r() * cols.length)], 'PK' + (10 + i) + ' ' + ['ABC', 'XYZ', 'MKT', 'SHP'][i % 4]); v.visible = true; v.position.set(PLX + k * 2.7 + 1.35, 0, row + (r() < 0.5 ? 0.3 : -0.3)); v.rotation.y = (row === -4 || row === 16 ? -1 : 1) * Math.PI / 2; v.userData.parked = true; PARKED.push(v); } }
 
 // ---------------- engineer's office (OFX): city model on a big table, framed map ----------------
 const OFFICE = (() => { const G = new THREE.Group(); G.position.set(OFX, 0, 0); scene.add(G); const wall = SM('#f0e6d0', { roughness: 0.8 }), wood = pbr('fine_grained_wood', [2, 1], { color: '#b8784a' });
@@ -286,7 +320,7 @@ const cityUpdate = (S, t) => { const C = S.ss || {}; const L = PRESET[S.preset |
   SQUARE.visible = sq > 0; SQUARE.scale.setScalar(Math.max(0.01, sq) * 70); ISLAND.visible = sq > 0.55; ISLAND.scale.setScalar(Math.min(1, Math.max(0.01, (sq - 0.55) / 0.3)));
   RINGFX.visible = sq > 0 && sq < 1; if (RINGFX.visible) { RINGFX.scale.setScalar(sq * 70); RINGFX.material.opacity = 1 - sq; }
   // vehicles
-  vlist.forEach((v) => { if (!v.userData.parked) v.visible = false; }); for (const c of S.cars || []) { const v = VEH[c.name]; if (!v) continue; v.visible = true; v.position.set(c.x, c.y || 0, c.z); v.rotation.set(c.roll || 0, c.ry || 0, c.pitch || 0); const sp = c.spin ?? 0; v.userData.W.forEach((w) => (w.children[0].rotation.z = -sp / v.userData.wr)); }
+  vlist.forEach((v) => { if (!v.userData.parked) v.visible = false; }); for (const c of S.cars || []) { const v = VEH[c.name]; if (!v) continue; v.visible = true; v.position.set(c.x, c.y || 0, c.z); v.rotation.set(c.roll || 0, c.ry || 0, c.pitch || 0); const sp = c.spin ?? 0; v.userData.W.forEach((w) => { if (w.isK) w.children[0].rotation.x = w.sgn * sp / v.userData.wr; else w.children[0].rotation.z = -sp / v.userData.wr; }); if (v.userData.glass) v.userData.glass.opacity = c.clear ? 0.45 : 0.9; }
   // chart
   FALLEN.visible = !!C.fallen; if (C.fallen) { FALLEN.rotation.z = (Math.PI / 2 - 0.08) * Math.min(1, C.fallen); FALLEN.position.y = 0.15 + 0.17 * Math.min(1, C.fallen); }
   CHART.visible = !!C.chart; if (C.chart) { CHART.position.set(...C.chart.p); CHART.rotation.y = C.chart.ry || 0; drawChart(C.chart.k ?? 1); } };
