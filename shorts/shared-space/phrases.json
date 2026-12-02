@@ -1,0 +1,346 @@
+{
+ "duration": 63.973878,
+ "frames30": 1919,
+ "source": "silence-align (cost 1.49)",
+ "segments": [
+  [
+   0.0,
+   3.83342
+  ],
+  [
+   4.28937,
+   5.20104
+  ],
+  [
+   5.44909,
+   7.14653
+  ],
+  [
+   7.58161,
+   7.9263
+  ],
+  [
+   8.2156,
+   11.9188
+  ],
+  [
+   12.2415,
+   14.4838
+  ],
+  [
+   14.951,
+   16.3353
+  ],
+  [
+   16.6247,
+   17.0475
+  ],
+  [
+   17.2964,
+   18.3031
+  ],
+  [
+   18.4857,
+   19.6829
+  ],
+  [
+   19.9494,
+   20.8792
+  ],
+  [
+   21.277,
+   22.5026
+  ],
+  [
+   22.704,
+   23.3173
+  ],
+  [
+   23.5399,
+   23.8829
+  ],
+  [
+   24.013,
+   24.8281
+  ],
+  [
+   25.2887,
+   26.6839
+  ],
+  [
+   26.9867,
+   28.4195
+  ],
+  [
+   28.7771,
+   29.2522
+  ],
+  [
+   29.7611,
+   31.0912
+  ],
+  [
+   31.2471,
+   32.5127
+  ],
+  [
+   33.0012,
+   34.7245
+  ],
+  [
+   35.0446,
+   35.7982
+  ],
+  [
+   36.0177,
+   36.7328
+  ],
+  [
+   37.2339,
+   39.8211
+  ],
+  [
+   40.2572,
+   41.9524
+  ],
+  [
+   42.5697,
+   43.5239
+  ],
+  [
+   44.1848,
+   45.9046
+  ],
+  [
+   46.4847,
+   48.0346
+  ],
+  [
+   48.2005,
+   49.1153
+  ],
+  [
+   49.2781,
+   50.3589
+  ],
+  [
+   51.0324,
+   51.6471
+  ],
+  [
+   51.8045,
+   52.7248
+  ],
+  [
+   52.9538,
+   54.2322
+  ],
+  [
+   54.6987,
+   56.5797
+  ],
+  [
+   56.8212,
+   59.4304
+  ],
+  [
+   59.8302,
+   60.4866
+  ],
+  [
+   60.695,
+   62.5159
+  ],
+  [
+   62.7478,
+   63.656
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "This engineer tore out every traffic light at the busiest junction in the city.",
+   "s": 0.0,
+   "e": 3.833
+  },
+  {
+   "text": "Then he shut his eyes,",
+   "s": 4.289,
+   "e": 5.201
+  },
+  {
+   "text": "and walked backwards into the traffic.",
+   "s": 5.449,
+   "e": 7.147
+  },
+  {
+   "text": "You see,",
+   "s": 7.582,
+   "e": 7.926
+  },
+  {
+   "text": "that junction already had lights, signs, painted lanes and railings.",
+   "s": 8.216,
+   "e": 11.919
+  },
+  {
+   "text": "And cars still smashed into each other every week.",
+   "s": 12.242,
+   "e": 14.484
+  },
+  {
+   "text": "The city begged for more lights.",
+   "s": 14.951,
+   "e": 16.335
+  },
+  {
+   "text": "Instead,",
+   "s": 16.625,
+   "e": 17.047
+  },
+  {
+   "text": "he took away the lights,",
+   "s": 17.296,
+   "e": 18.303
+  },
+  {
+   "text": "the signs, the lines,",
+   "s": 18.486,
+   "e": 19.683
+  },
+  {
+   "text": "and even the curbs.",
+   "s": 19.949,
+   "e": 20.879
+  },
+  {
+   "text": "Just one open square,",
+   "s": 21.277,
+   "e": 22.503
+  },
+  {
+   "text": "for cars,",
+   "s": 22.704,
+   "e": 23.317
+  },
+  {
+   "text": "bikes and people to share.",
+   "s": 23.54,
+   "e": 24.828
+  },
+  {
+   "text": "Everyone said he'd lost his mind.",
+   "s": 25.289,
+   "e": 26.684
+  },
+  {
+   "text": "Now nobody knew who goes first!",
+   "s": 26.987,
+   "e": 28.419
+  },
+  {
+   "text": "He shrugged.",
+   "s": 28.777,
+   "e": 29.252
+  },
+  {
+   "text": "\"Treat drivers like robots,",
+   "s": 29.761,
+   "e": 31.091
+  },
+  {
+   "text": "and they drive like robots.\"",
+   "s": 31.247,
+   "e": 32.513
+  },
+  {
+   "text": "A green light tells you the road is yours.",
+   "s": 33.001,
+   "e": 34.724
+  },
+  {
+   "text": "So you speed up,",
+   "s": 35.045,
+   "e": 35.798
+  },
+  {
+   "text": "and stop looking.",
+   "s": 36.018,
+   "e": 36.733
+  },
+  {
+   "text": "But have you ever seen anyone race through a supermarket parking lot?",
+   "s": 37.234,
+   "e": 39.821
+  },
+  {
+   "text": "A kid with a cart could pop out anywhere.",
+   "s": 40.257,
+   "e": 41.952
+  },
+  {
+   "text": "So everybody creeps.",
+   "s": 42.57,
+   "e": 43.524
+  },
+  {
+   "text": "He had turned the junction into a parking lot.",
+   "s": 44.185,
+   "e": 45.905
+  },
+  {
+   "text": "Nothing told drivers they were safe,",
+   "s": 46.485,
+   "e": 48.035
+  },
+  {
+   "text": "so they slowed down,",
+   "s": 48.2,
+   "e": 49.115
+  },
+  {
+   "text": "and looked people in the eye.",
+   "s": 49.278,
+   "e": 50.359
+  },
+  {
+   "text": "A year later,",
+   "s": 51.032,
+   "e": 51.647
+  },
+  {
+   "text": "more cars crossed it,",
+   "s": 51.804,
+   "e": 52.725
+  },
+  {
+   "text": "and crashes were cut in half.",
+   "s": 52.954,
+   "e": 54.232
+  },
+  {
+   "text": "People still swore it felt more dangerous.",
+   "s": 54.699,
+   "e": 56.58
+  },
+  {
+   "text": "So he shut his eyes, and stepped backwards into the traffic.",
+   "s": 56.821,
+   "e": 59.43
+  },
+  {
+   "text": "Every car,",
+   "s": 59.83,
+   "e": 60.487
+  },
+  {
+   "text": "bus and bike flowed right around him.",
+   "s": 60.695,
+   "e": 62.516
+  },
+  {
+   "text": "Not a single horn.",
+   "s": 62.748,
+   "e": 63.656
+  }
+ ]
+}
