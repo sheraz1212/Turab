@@ -9,6 +9,22 @@ The user (Roman Urdu speaker, short direct replies) runs the YouTube channel **V
 curiosity stories ("Why They Put Tires on a Train", "The Driver Who Wiped Chalk Off His Tire"). Each video copies a
 **reference video's** structure, angles and look, with **our own script, characters and luxury upgrades**.
 
+## 00. CHANNEL GROWTH RULES (from our own analytics, 2026-12-03) – these come FIRST
+Our first 8 Shorts each stalled at 1.3–1.5k views: viewers watched only 35–50% (avg ~26 s of 53–74 s videos) and
+11.8k views gave only 9 subscribers. Later uploads got **zero Shorts-feed traffic** (only search/channel pages).
+The only one near 50% retention was Chalk + Valve, which had a mystery hook. So for every video from now on:
+1. **Length 40–50 s** (never over 55 s). Script **110–130 words** at speed 1.10. Cut setup; every line pushes the story.
+2. **Hook in the first 1 second** (both on screen and in the voice): show the strange result or mystery first, explain
+   later (e.g. "Five tickets in one week… and never a single chalk mark."). No slow intros, no establishing shots.
+3. **New visual every 1–1.5 s** and a pattern break (pop, whip, flash, reveal) every ~5 s so nobody swipes.
+4. **Loop ending:** the last line should flow back into the first line/image so the Short replays.
+5. **Give a reason to subscribe:** recurring hero/series feel, a closing question, one pinned comment suggestion.
+6. **Upload plan for the user:** 1 Short per day, 5–8 PM US Eastern; never dump several at once; never delete or
+   re-upload underperformers.
+7. Original wording and our own visuals always (copy the reference's structure and camera language, not its words or
+   exact images) to avoid "reused content".
+Targets: >70% viewed vs swiped, average view duration >80% of length.
+
 ## 0. Golden rules (the user enforces these hard)
 1. **Copy the reference first, then upgrade.** Match it shot by shot: camera angle, how close the characters are,
    brightness, what is in the background, camera speed, expressions, colours, clothes. Then make it *better*.
@@ -33,7 +49,7 @@ curiosity stories ("Why They Put Tires on a Train", "The Driver Who Wiped Chalk 
 | Step | What | Tool / file |
 |---|---|---|
 | 1 | Analyse the reference frame by frame (2 fps contact sheets) | ffmpeg + PIL → `ref_analysis.md` |
-| 2 | Write an ORIGINAL script (~190–220 words, 60–70 s) | `shorts/<name>/script.txt` |
+| 2 | Write an ORIGINAL script (110–130 words, 40–50 s) | `shorts/<name>/script.txt` |
 | 3 | Voiceover | `tools/elevenlabsofficial/cli.py` (voice Mike, speed 1.10) |
 | 4 | Word/phrase timings | `timing.py voice.mp3 script.txt --out work/` |
 | 5 | Build the 3D world + props + cast | `web/*.js` (three.js) |
@@ -55,7 +71,7 @@ camera list per time range (angle, distance, movement), and the beat list. Keep 
 ## 3. Script formula (third person, original words)
 Strange-action hook → "You see," (the problem) → everyone mocks → the wrong side wins first → the hero's idea pays off
 (nature/time/an accident turns it) → big payoff → the real mechanism explained in the last 10–15 s.
-~190–220 words → 60–72 s at speed 1.10. Make the hook a mystery the viewer must stay to solve. Check facts.
+**110–130 words → 40–50 s at speed 1.10** (old 190–220-word scripts were too long). Make the hook a mystery the viewer must stay to solve. Check facts.
 
 ## 4. Voice
 ```bash
