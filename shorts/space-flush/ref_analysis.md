@@ -1,0 +1,6 @@
+# Reference: "Why Astronauts Can't Flush in Space" (61 s, 720x1280)
+- Look: deep navy space, glossy dark-grey ship with orange stripe + yellow accents, white checker bathroom, blue mission control with big map screen and digital clock strip, glass faceted cockpit.
+- Cast: new guy (yellow jumpsuit, brown hair, NEW GUY patch), captain (red, navy peaked cap), navigator (purple, bun + goggles), flight director (white shirt, headset), controllers with headsets.
+- Beats: toilet + window → ship to Earth → Mission Control flush window 3-2-1-GO → NO FLUSHING TONIGHT → new guy rolls eyes "it's a toilet" → everyone asleep, he flushes → navigator sees glittering stars → star chart → radio crackles, OFF COURSE → no pipes, hose straight out → flush kicks the ship sideways like a tiny rocket → water boils, freezes to crystals (bubble → snowflake) → glitter by the sun → no GPS → navigate by real stars (sextant reticle).
+- Camera: close eye-level mediums, macros of buttons/radio/vent, exterior sweeps along the hull, ~1–1.5 s cuts.
+- Ours: own script (129 words, 48.6 s), mystery hook in the first second (button slam + alarm → ship LOST in glitter), loop ending back on the button, ship VALIANT with gold trim/foil/chrome.
