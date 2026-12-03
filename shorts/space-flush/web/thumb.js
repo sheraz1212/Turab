@@ -1,0 +1,1 @@
+const THUMB = { 5000: () => ({ preset: 'spbath', alarm: true, press: 1, lid: 1.75, glit: [{ c: [SPB + 1.3, 2.4, -14], r: 7, n: 1500, s: 0.35, sy: 1 }], cam: [SPB - 0.35, 1.75, -0.75], look: [SPB + 0.85, 1.85, -2.95], fov: 52, actors: [NEW(SPB + 1.05, -2.72, { expr: 'mockWink', L: 'hip', R: { to: [132, 262] }, headTilt: 8 }, 0.3, { crop: true, s: 1 })] }) };
