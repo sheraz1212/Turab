@@ -1,0 +1,1 @@
+cd $(dirname $0)/web; cat head.js world_part.js f1_world.js f1_sets.js town.js rail.js space.js west.js tail_part.js > main.js; ( cat shots_head.js shots_w.js; echo "export const TOTAL = Math.ceil(${DUR:-48} * FPS);"; if [ -f thumb.js ] && [ -n "$THUMB" ]; then cat thumb.js; else echo 'const THUMB = {};'; fi; cat shots_tail.js ) > shots.js
