@@ -3,7 +3,7 @@
 // gate wide, laughing close-ups, top-down approach, porch POV, back view through saloon doors, boss close, POV fire).
 const WF = 22000, WT = 23000, WC = 24000, WS = 26000, WI = 27000, WD = 28000, SX = WS - 20.8;
 const A = (who, x, z, o, t, e = {}) => J(who, x, e.y ?? 0, z, o, e.props || [], t, e);
-const colt = (hand = 1, ang = 0, s = 1.4, fire = 0) => ({ kind: 'colt', hand, ang, s, fire });
+const colt = (hand = 1, ang = 0, s = 1.4, fire = 0) => ({ kind: 'colt', hand, ang, s, fire, real: true });
 const rifleP = (hand = 1, ang = 0, s = 1.4) => ({ kind: 'rifle', hand, ang, s });
 const PY = 0.7; // farm porch deck height
 // falling back (cartoon, no blood): rotation + drop, starts at t0
@@ -25,7 +25,7 @@ shot(0.0, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD - 0.2, 1.05, 4.6], [
 shot(1.15, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD + 2, 1.5, -24], [WD + 1.2, 1.4, -25]), look: [WD + 1, 2.2, -32], fov: 52, handheld: 0.03,
   actors: crowdFans(t, -29.5, WD - 3.2, 7, 1.15, 0) }));
 shot(1.97, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD + 0.3, 1.6, 4.2], [WD + 0.25, 1.6, 3.7]), look: [WD + 0.1, 1.55, 2], fov: 44,
-  actors: [A('wMascot', WD, 2, { expr: 'wink', L: { a: 120, e: 40 }, R: { a: 120, e: 40 } }, t, { crop: true, props: [colt(0, -1.6), colt(1, 1.6)] }), qmark(t - 0.6, WD + 0.9, 1.9, 2.2, 0.35)] }));
+  actors: [A('wMascot', WD, 2, { expr: 'wink', L: { a: 120, e: 40 }, R: { a: 120, e: 40 } }, t, { crop: true, props: [colt(0, 1.22), { ...colt(1, 1.92), flip: true }] }), qmark(t - 0.6, WD + 0.9, 1.9, 2.2, 0.35)] }));
 shot(3.1, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD + 0.1, 1.75, 3.4], [WD + 0.05, 1.75, 3.0]), look: [WD, 1.85, 2], fov: 40, flash: cl((t - d + 0.25) / 0.25),
   actors: [A('wMascot', WD, 2, { expr: 'smug', L: { a: 120, e: 40 }, R: 'hip' }, t, { crop: true, props: [colt(0, -1.6, 1.6)] })] }));
 // ================= 4.5  KANSAS, 1868: the farm at sunset =================
@@ -129,8 +129,13 @@ shot(38.48, (t, d) => ({ preset: 'wsaloon', cam: push(t, d, [WI + 0.25, 1.5, 3.6
   actors: [A('wPeteM', WI + 0.05, 1.9, { expr: 'grit', L: 'hang', R: { to: [400, 470] }, headTilt: -4 }, t, { crop: true, props: [colt(1, -Math.PI / 2 + 0.3, 1.5)] }), ...[0, 1].map((k) => puff(t + k * 0.5, WI - 0.6 + k * 1.4, 1.5, 0.6, 1.0))] }));
 // ================= 39.6 TODAY: the mascot + millions cheering (loops to the first frame) =================
 shot(39.56, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD + 1.4, 1.3, 7], [WD + 0.8, 1.4, 5.6]), look: [WD, 1.6, 2], fov: 50, flash: flashIn(t),
-  actors: [A('wMascot', WD, 2, { expr: 'joy', L: { a: 160, e: 20 }, R: { a: 160, e: 20 } }, t, { crop: true, props: [colt(0, -1.6), colt(1, 1.6)] }), bigNum('TODAY', t - 0.15, 0.42), ...crowdFans(t, -6, WD - 5, 9, 1.25)] }));
+  actors: [A('wMascot', WD, 2, { expr: 'joy', L: { a: 160, e: 20 }, R: { a: 160, e: 20 } }, t, { crop: true, props: [colt(0, 1.22), { ...colt(1, 1.92), flip: true }] }), bigNum('TODAY', t - 0.15, 0.42), ...crowdFans(t, -6, WD - 5, 9, 1.25)] }));
 shot(41.6, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD + 2.4, 1.6, -22], [WD + 1.6, 1.55, -23.5]), look: [WD + 1, 2.3, -32], fov: 54, handheld: 0.03,
   actors: crowdFans(t, -29.5, WD - 3.2, 7, 1.15, 0) }));
 shot(42.7, (t, d) => ({ preset: 'wstad', cam: push(t, d, [WD - 0.4, 1.0, 5.6], [WD - 0.2, 1.05, 4.6]), look: [WD, 1.75, 2], fov: 50,
   actors: [A('wMascot', WD, 2, { expr: 'joy', L: { a: 150, e: 30 }, R: { a: 150 + 20 * Math.sin(t * 8), e: 30 } }, t, { crop: true, props: [colt(0, -1.8 + t * 6), colt(1, 1.8 - t * 6)] }), ...crowdFans(t, -6, WD - 5, 9, 1.25)] }));
+const mflash = (x, y, z, s = 0.35, rot = 0) => fx((p) => { const g = p.g; g.save(); g.translate(300, 930); g.rotate(rot);
+  p.ell(0, -150, 110, 170, '#ff7a1a', 0); p.poly([[-40, 0], [-150, -150], [-60, -170], [0, -380], [60, -170], [150, -150], [40, 0]], '#ffb21a', 0);
+  p.poly([[-25, 0], [-80, -110], [-30, -120], [0, -260], [30, -120], [80, -110], [25, 0]], '#ffe680', 0); p.ell(0, -60, 34, 60, '#ffffff', 0);
+  for (let q = 0; q < 7; q++) { const an = -Math.PI / 2 + (q - 3) * 0.32, r = 230 + (q * 37) % 90; p.stroke([[Math.cos(an) * r, Math.sin(an) * r], [Math.cos(an) * (r + 40), Math.sin(an) * (r + 40)]], 7, '#fff2a0'); }
+  g.restore(); }, x, y, z, s, { face: true, order: 8 });
