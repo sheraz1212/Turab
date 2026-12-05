@@ -16,7 +16,7 @@ const COINF = new THREE.MeshStandardMaterial({ map: coinFaceTex, bumpMap: coinFa
 const COINE = new THREE.MeshStandardMaterial({ map: coinEdgeTex, metalness: 1, roughness: 0.25, envMapIntensity: 1.5, color: '#ffe0a0', emissive: '#ffffff', emissiveMap: coinEdgeTex, emissiveIntensity: 0.3 });
 const COINR = 0.085, COINT = 0.016; const coinGeo = cyl(COINR, COINR, COINT, 28); const COINM = [COINE, COINF, COINF];
 const coinPool = (n, parent = scene) => { const im = new THREE.InstancedMesh(coinGeo, COINM, n); im.count = 0; im.castShadow = true; im.receiveShadow = true; im.userData.ndSkip = true; im.frustumCulled = false; parent.add(im); return im; };
-const SILLC = coinPool(160), FREEC = coinPool(80);
+const SILLC = coinPool(160), FREEC = coinPool(200);
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
 const setCoin = (im, i, x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => { _e.set(rx, ry, rz); _q.setFromEuler(_e); _v.set(x, y, z); _s.setScalar(s); _m4.compose(_v, _q, _s); im.setMatrixAt(i, _m4); };
 // ---------- burlap sack + padlock ----------
@@ -160,7 +160,9 @@ Object.assign(PRESET, {
   gshop: { sky: false, cardTint: '#fff6ea', vig: 0.2, hemi: ['#fff0d8', '#7a5a3a', 1.15], key: ['#fff0d8', 1.6], fog: ['#000', 0], sun: [0.3, 0.9, 0.6], expo: 1.04, sat: 1.12, env: GENV.warm, bloomK: 0.3, thr: 1.15, zones: ['gshop', 'fx'] },
 });
 // ---------- per-frame state ----------
-const goldUpdate = (S, t) => {
+const COINLIGHT = new THREE.PointLight('#ffd27a', 0, 4, 1.6); scene.add(COINLIGHT);
+const goldUpdate = (S, t) => { const sh0 = S.coinShine ?? 0.32; COINF.emissiveIntensity = sh0; COINE.emissiveIntensity = sh0 * 0.95; COINF.roughness = S.coinShine ? 0.1 : 0.2; COINF.envMapIntensity = S.coinShine ? 2.6 : 1.6;
+  if (S.coinLight) { COINLIGHT.position.set(...S.coinLight); COINLIGHT.intensity = S.coinLightI || 6; } else COINLIGHT.intensity = 0;
   // windowsill coins: S.sill = number of coins (stacks of up to 12), S.sillSpill adds a loose pile
   const sh = S.sillShop ? GSHOP[S.sillShop] : GSHOP.barlow; let n = Math.min(160, Math.floor(S.sill || 0)), i = 0; const [sx, sy, sz] = sh.sill;
   if (n > 0) { const r = GR(31); const stacks = Math.ceil(n / 10); for (let s = 0; s < stacks && i < n; s++) { const x = sx + (s - (stacks - 1) / 2) * 0.2 * Math.min(1, 12 / stacks) , z = sz + ((s * 7) % 3 - 1) * 0.12; const hN = Math.min(10, n - s * 10); for (let k = 0; k < hN; k++) { setCoin(SILLC, i++, x + (r() - 0.5) * 0.012, sy + 0.05 + COINT / 2 + k * COINT, z + (r() - 0.5) * 0.012, 0, r() * 6, 0); } } }
