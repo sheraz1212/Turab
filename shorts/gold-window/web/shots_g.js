@@ -38,7 +38,7 @@ shot(5.94, (t, d) => ({ preset: 'gday', cam: push(t, d, [GS + 3.6, 1.6, 5.4], [G
 shot(7.63, (t, d) => ({ preset: 'gnight', cam: push(t, d, [GS - 5.6, 0.7, 4.0], [GS - 5.0, 0.75, 3.8]), look: [GS - 7.8, 1.5, 1.6], fov: 50, sill: 1,
   actors: [A('gThief', GS - 9.0 + t * 1.2, 1.6, { expr: 'nervous', ...sneak(t, 4), L: { a: 40, e: 60 }, R: { a: 30, e: 50 }, tilt: 6 }, t)] }));
 // 8.94 he spots ONE gold coin glinting on the sill (over his shoulder)
-shot(8.94, (t, d) => ({ preset: 'gnight', cam: push(t, d, [WX + 1.5, 1.6, 3.2], [WX + 1.3, 1.55, 2.8]), look: [WX + 0.2, 1.3, 0.5], fov: 46, sill: 1,
+shot(8.94, (t, d) => ({ preset: 'gnight', cam: push(t, d, [WX + 1.5, 1.6, 3.2], [WX + 1.3, 1.55, 2.8]), look: [WX + 0.6, 1.4, 0.8], fov: 46, sill: 1,
   actors: [A('gThief', WX + 1.0, 1.25, { expr: 'shock', L: { a: 30, e: 40 }, R: 'point' }, t, { crop: true }), twinkle(t, WX, SY + 0.12, SZ + 0.05, 0.4)] }));
 // 10.66 THIEF: Ha! Free money! (close, coin held up)
 shot(10.66, (t, d) => ({ preset: 'gnight', cam: push(t, d, [WX + 0.3, 1.8, 2.75], [WX + 0.25, 1.82, 2.35]), look: [WX + 0.2, 1.82, 1.0], fov: 42, sill: 0,
@@ -83,7 +83,7 @@ shot(28.7, (t, d) => ({ preset: 'gday', cam: push(t, d, [SQ + 2.2, 1.6, 6.6], [S
   actors: [A('gLady', SQ + 1.0, 3.4, { expr: 'terror', L: 'cheek', R: 'cheek', sweat: true, bob: 0.02 * Math.sin(t * 40) }, t), A('gMan', SQ + 2.3, 3.0, { expr: 'scream', L: 'up', R: 'up', sweat: true }, t), A('gBoy', SQ + 3.4, 3.5, { expr: 'terror', L: 'shield', R: 'shield' }, t, { s: 0.8 }), A('gMan', SQ + 4.4, 2.7, { expr: 'nervous', L: 'cross', R: 'cross', sweat: true }, t)] }));
 // 30.53 people jump at every creak in the night (bedroom)
 shot(30.5, (t, d) => { const j = t > 0.55 ? Math.max(0, Math.sin((t - 0.55) * 7)) * 0.35 * Math.exp(-(t - 0.55) * 2) : 0; return { preset: 'gbed', cam: push(t, d, [GB + 0.6, 1.5, 2.0], [GB + 0.4, 1.45, 1.6]), look: [GB, 1.2, -1.0], fov: 50, flash: flashIn(t) * 0.4, shake: t > 0.55 && t < 0.8 ? 0.03 : 0,
-  actors: [A('gNight', GB - 0.1, -1.1, { expr: t > 0.55 ? 'terror' : 'sleep', L: t > 0.55 ? 'up' : 'down', R: t > 0.55 ? 'up' : 'down', sweat: t > 0.55 }, t, { y: 0.0 + j, crop: true }), ...(t > 0.55 ? [label('CREAK!', t - 0.55, 0.3, RED)] : [])] }; });
+  actors: [A('gNight', GB - 0.1, -1.1, { expr: t > 0.55 ? 'terror' : 'sleep', L: t > 0.55 ? 'up' : 'down', R: t > 0.55 ? 'up' : 'down', sweat: t > 0.55 }, t, { y: 0.3 + j, crop: true, headOnly: 600 }), ...(t > 0.55 ? [label('CREAK!', t - 0.55, 0.3, RED)] : [])] }; });
 // 31.57 second scare: a man in a nightcap hides behind his door with a candle
 shot(31.6, (t, d) => ({ preset: 'gbed', cam: push(t, d, [GB + 1.7, 1.75, 1.5], [GB + 1.5, 1.75, 1.2]), look: [GB + 0.6, 1.7, 0.0], fov: 46,
   actors: [A('gNight', GB + 0.6, -0.1, { expr: 'scream', L: 'shield', R: 'up', sweat: true, bob: 0.015 * Math.sin(t * 50) }, t, { crop: true })] }));
