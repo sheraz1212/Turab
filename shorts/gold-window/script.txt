@@ -1,0 +1,18 @@
+N|Every night, a thief stole gold coins from the same shop window... and every morning, the owner put out more.
+N|Mister Barlow runs a tiny shop. One night, a burglar spots a gold coin on his windowsill.
+THIEF|Ha! Free money!
+N|The next night, there are two coins. Then three. Then a whole stack.
+N|The thief brings a bigger bag every night... and the window is never locked.
+THIEF|This old fool is making me rich!
+N|He sleeps on a mountain of gold, laughing every night.
+N|But every morning, Barlow pins a giant poster in the town square. Beware of thieves! Gold stolen again!
+N|Soon the whole town is terrified. People jump at every creak in the night.
+N|Rich families even hire guards to stand outside their doors.
+N|Then one night, the window is shut. No coins. Just a note.
+N|Thank you so much! Thanks to you, we are completely sold out.
+THIEF|Sold out... of what?
+N|In the morning, the thief walks in, pretending to be a customer.
+THIEF|So... what exactly do you sell here?
+OLD|Locks.
+N|Every house in town bought one. Every coin was an advert... and the thief delivered it for free.
+OLD|Next month, I open a shop in the next town. I'll leave the window open for you.
