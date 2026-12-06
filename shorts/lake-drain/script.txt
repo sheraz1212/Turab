@@ -1,11 +1,15 @@
-N|Louisiana, 1980. A whole lake... went down a drain.
-N|Lake Peigneur was only ten feet deep. In the middle, an oil rig was drilling for oil.
-N|But thirteen hundred feet below, miners were digging out a giant salt mine.
-N|Someone did the math wrong.
-DRILLER|Boss, the drill's stuck!
-N|The bit had punched straight through the roof of the mine.
-MINER|Water! Everybody out!
-N|The lake poured into the hole, spun into a giant whirlpool, and swallowed the rig, eleven barges and the land around it.
-N|In three hours, the lake was gone. A canal even ran backwards, making a waterfall fifteen stories tall.
-N|And yet, all fifty-five miners made it out alive.
-N|Two days later, nine barges popped back up. And the lake? Today it's thirteen hundred feet deep.
+N|November 1980. A fisherman watches his lake... start to spin.
+FISHER|Wait... why is the water moving?
+N|Louisiana. Lake Peigneur. Only ten feet deep. Quiet. Boring. And right in the middle, an oil rig was drilling for oil.
+N|What nobody on that rig knew... thirteen hundred feet below them, fifty-five miners were working inside a giant salt mine.
+N|Then the drill jammed.
+DRILLER|Boss! She's stuck... and the rig is tilting!
+N|The bit had punched straight through the roof of the mine. And the whole lake... found the hole.
+MINER|Water! Run! Everybody out!
+N|Down below, the lake roared through the tunnels. Up above, the water began to swirl... faster... and faster.
+N|The rig was sucked under. Then eleven barges. Then trees and acres of land, pulled into the biggest drain on Earth.
+N|The fisherman spun his boat around and barely made it to shore. But the strangest part was still coming.
+N|In three hours, the lake was gone. A canal even ran backwards, pouring a waterfall fifteen stories tall into the empty crater.
+N|And the fifty-five miners trapped below? Every single one made it out alive.
+N|Two days later, nine barges shot back up like corks. The lake refilled... but now, it's thirteen hundred feet deep.
+N|So if you ever go fishing on Lake Peigneur... keep an eye on the water. Because if it starts to spin...
