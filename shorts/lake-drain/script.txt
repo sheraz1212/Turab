@@ -1,0 +1,11 @@
+N|Louisiana, 1980. A whole lake... went down a drain.
+N|Lake Peigneur was only ten feet deep. In the middle, an oil rig was drilling for oil.
+N|But thirteen hundred feet below, miners were digging out a giant salt mine.
+N|Someone did the math wrong.
+DRILLER|Boss, the drill's stuck!
+N|The bit had punched straight through the roof of the mine.
+MINER|Water! Everybody out!
+N|The lake poured into the hole, spun into a giant whirlpool, and swallowed the rig, eleven barges and the land around it.
+N|In three hours, the lake was gone. A canal even ran backwards, making a waterfall fifteen stories tall.
+N|And yet, all fifty-five miners made it out alive.
+N|Two days later, nine barges popped back up. And the lake? Today it's thirteen hundred feet deep.
