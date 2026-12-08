@@ -2827,6 +2827,12 @@ export const romanFront = (p, key, opts = {}) => {
   if (O.hood) { const hb = ellPts(cx, hc - 0.25 * H.b, H.a * 1.18, H.b * 0.98, 180, 360, 0, 32); hb.push([cx + H.a * 1.18, hc + 0.3 * H.b], [cx - H.a * 1.18, hc + 0.3 * H.b]); p.shadedFill(hb, O.hood, mul(O.hood, [0.75, 0.7, 0.6]), light, H.a, 0.35); p.inkRing(hb, ow * 0.9, thick); p.ell(cx - 0.5 * H.a, hc - 0.85 * H.b, 0.25 * H.a, 0.08 * H.b, "#ffffff70", 0); }
   if (O.nightcap) { const by = hc - 0.45 * H.b; const cp = [[cx - 1.05 * H.a, by + 0.1 * H.b], [cx + 1.05 * H.a, by + 0.1 * H.b], [cx + 0.8 * H.a, by - 0.7 * H.b], [cx + 1.6 * H.a, by - 0.2 * H.b], [cx + 1.75 * H.a, by - 0.05 * H.b], [cx + 0.2 * H.a, by - 1.05 * H.b], [cx - 0.8 * H.a, by - 0.75 * H.b]];
     p.shadedFill(cp, O.nightcap, mul(O.nightcap, [0.7, 0.7, 0.75]), light, H.a, 0.35); p.clip(cp, () => { for (let k = -6; k <= 8; k++) p.stroke([[cx + k * 18 * u, by + 0.2 * H.b], [cx + k * 18 * u + 30 * u, by - H.b]], 7 * u, "#ffffff"); }); p.inkRing(cp, ow * 0.8, thick); p.ell(cx + 1.75 * H.a, by - 0.05 * H.b, 0.16 * H.a, 0.14 * H.b, "#ffffff", ow * 0.6); }
+  if (O.wig) { const A = H.a, B = H.b, W = "#f6f4ee", SH = "#cfcac0";
+    for (const sd of [-1, 1]) for (let k = 3; k >= 0; k--) { const x = cx + sd * (1.02 + k * 0.03) * A, y = hc - 0.42 * B + k * 0.3 * B; p.ell(x, y, 0.24 * A, 0.16 * B, W, ow * 0.55); p.ell(x + sd * 0.06 * A, y + 0.04 * B, 0.12 * A, 0.07 * B, SH, 0); p.ell(x - sd * 0.08 * A, y - 0.06 * B, 0.07 * A, 0.035 * B, "#ffffff", 0); }
+    p.ell(cx, hc - 0.72 * B, 0.98 * A, 0.42 * B, W, ow * 0.7, 180, 360);
+    for (let k = 0; k <= 8; k++) { const an = Math.PI * (1.08 + k * 0.105); const x = cx + Math.cos(an) * 0.96 * A, y = hc - 0.62 * B + Math.sin(an) * 0.48 * B; p.ell(x, y, 0.17 * A, 0.13 * B, W, ow * 0.5); p.ell(x + 0.03 * A, y + 0.03 * B, 0.08 * A, 0.05 * B, SH, 0); }
+    for (let k = 0; k <= 5; k++) { const x = cx + (-0.62 + k * 0.25) * A, y = hc - 0.98 * B; p.ell(x, y, 0.15 * A, 0.11 * B, W, ow * 0.45); }
+    p.ell(cx - 0.35 * A, hc - 1.05 * B, 0.12 * A, 0.04 * B, "#ffffff", 0); }
   if (O.bun) { p.ell(cx + 4 * u * facing, hc - 1.08 * H.b, 0.28 * H.a, 0.22 * H.b, O.hair || "#1d1a24", ow * 0.8); p.ell(cx + 4 * u * facing - 0.08 * H.a, hc - 1.14 * H.b, 0.08 * H.a, 0.05 * H.b, "#ffffff55", 0); p.stroke([[cx - 0.12 * H.a, hc - 0.9 * H.b], [cx + 0.12 * H.a, hc - 0.9 * H.b]], 3 * u, "#c9962e"); }
   if (O.headband) { const hb = ellPts(cx, hc - 0.42 * H.b, H.a * 1.0, H.b * 0.2, 180, 360, 0, 24); p.band([[cx - H.a * 0.98, hc - 0.4 * H.b], [cx + H.a * 0.98, hc - 0.4 * H.b]], O.headband, 0.13 * H.b, 1.4 * u); p.stroke([[cx + H.a * 0.9, hc - 0.4 * H.b], [cx + H.a * 1.25, hc - 0.1 * H.b]], 3.5 * u, O.headband); }
   if (O.plume) { const by = hc - 0.42 * H.b - 0.85 * H.b; p.stroke(curve([cx, by + 6 * u], [cx + 14 * u, by - 26 * u], [cx + 34 * u, by - 18 * u]), 7 * u, INK); p.stroke(curve([cx, by + 6 * u], [cx + 14 * u, by - 26 * u], [cx + 34 * u, by - 18 * u]), 4.5 * u, O.plume); p.ell(cx, by + 4 * u, 5 * u, 4 * u, "#e8c25a", 1.4 * u); }
@@ -3196,7 +3202,7 @@ Object.assign(OUTFITS, {
   jGold: { suit: true, tunic: "#141418", pattern: "pin", pcol: "#c8ccd844", skin: "#ffd8c0", pomp: "#e8e8ec", tie: "#e8b84a", vest: "#141418", goldTooth: true, stout: true, fat: 1.12, cuffs: "#f4c860", pants: "#141418", boot: "#0e0e10", belt: "#e8b84a" },
   jLaw: { suit: true, tunic: "#2a2e3a", skin: "#ffe2c8", hair: "#2a1e16", specs: true, tie: "#2a4a8a", pants: "#2a2e3a", boot: "#141214" },
   jLaw2: { suit: true, tunic: "#3a3a42", skin: "#f0c8a8", hair: "#9a9a9a", moustache: "#9a9a9a", tie: "#8a1a2a", pants: "#3a3a42", boot: "#141214" },
-  jJudge: { tunic: "#101014", coat: true, skin: "#ffe2c8", hair: "#ececee", specs: true, pants: "#101014", boot: "#101014" },
+  jJudge: { wig: true, tunic: "#101014", coat: true, skin: "#ffe2c8", hair: "#ececee", specs: true, pants: "#101014", boot: "#101014" },
   jAdKid: { tunic: "#1a1a1e", coat: true, shirt: "#f4f0e6", skin: "#ffe2c8", pomp: "#2a1e16", pants: "#2a3a5a", boot: "#141214" },
   jPal1: { tunic: "#e8b42a", skin: "#c8906a", hair: "#1a1414", cap: "#2a6a3a", pants: "#3a3a44", boot: "#f2f2f2" },
   jPal2: { tunic: "#8a2a6a", skin: "#ffe2c8", hair: "#c88a3a", pants: "#2a3a5a", denim: true, boot: "#2a2a2e" },

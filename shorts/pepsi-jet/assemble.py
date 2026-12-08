@@ -6,7 +6,7 @@ for i,(who,txt) in enumerate(L):
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-ar','48000','-ac','1',dst],check=True)
     d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',dst]))
     if i>0: t+= 0.4 if (who!='N' or L[i-1][0]!='N') else 0.22
-    t+={1:0.3,4:0.3,7:0.3,10:0.4,11:0.6}.get(i,0)
+    t+={1:0.3,4:0.3,7:0.3,11:0.4,12:0.6}.get(i,0)
     out.append({'i':i+1,'who':who,'s':round(t,3),'e':round(t+d,3),'txt':txt})
     open('work/_t.txt','w').write(txt)
     subprocess.run(['python3','timing.py',dst,'work/_t.txt','--out','work/_o'],check=True,capture_output=True)

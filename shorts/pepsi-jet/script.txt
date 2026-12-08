@@ -7,6 +7,7 @@ N|But John is broke. So he walks into a rich investor's mansion.
 GOLDMAN|Kid... you've got yourself a deal.
 N|The check goes out. Pepsi's lawyers panic.
 N|Pepsi sends it right back. So John sues.
-N|Federal court. The judge watches the ad... and says no reasonable person would believe it.
+N|Federal court. The judge watches the ad... and he's not laughing.
+JUDGE|No reasonable person would believe this. Denied!
 N|John never got his jet. But Pepsi quietly changed the ad... to seven HUNDRED million points.
 N|Would YOU have mailed that check?

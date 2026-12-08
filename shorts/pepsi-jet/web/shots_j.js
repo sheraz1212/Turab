@@ -77,16 +77,18 @@ shot(32.65, (t, d) => ({ preset: 'jcourt', tv: { mode: 'court', t }, cam: push(t
 shot(33.9, (t, d) => ({ preset: 'jcourt', tv: { mode: 'court', t }, cam: push(t, d, [JC + 1.7, 1.9, 0.4], [JC + 1.55, 1.9, 0.1]), look: [JC + 0.9, 1.6, -3.6], fov: 54,
   actors: [A('jJudge', JC, -5.1, { expr: 'eyeroll', L: 'temple', R: 'down' }, t, { y: 0.75 })] }));
 // 35.05 "...no reasonable person would believe it." gavel, DENIED
-shot(35.05, (t, d) => ({ preset: 'jcourt', shake: t > 0.25 && t < 0.5 ? 0.05 : 0, flash: t > 0.25 && t < 0.35 ? 0.4 : 0, cam: push(t, d, [JC + 0.4, 2.3, -1.2], [JC + 0.3, 2.3, -1.6]), look: [JC, 2.2, -5], fov: 52,
-  actors: [A('jJudge', JC, -5.1, { expr: 'angry', L: t > 0.25 ? 'stamp' : 'up', R: 'down' }, t, { y: 0.75 }), popA('DENIED!', t - 0.25, -0.45, JRED)] }));
+shot(35.8, (t, d) => ({ preset: 'jcourt', cam: push(t, d, [JC - 0.5, 1.95, -1.9], [JC - 0.3, 2.0, -2.4]), look: [JC, 2.35, -5.1], fov: 50,
+  actors: [A('jJudge', JC, -5.1, { expr: lip(35.8 + t, 'stern'), L: 'point', R: 'down', tilt: 3 }, t, { y: 0.75 })] }));
+shot(37.5, (t, d) => ({ preset: 'jcourt', shake: t > 0.25 && t < 0.5 ? 0.05 : 0, flash: t > 0.25 && t < 0.35 ? 0.4 : 0, cam: push(t, d, [JC + 0.4, 2.3, -1.2], [JC + 0.3, 2.3, -1.6]), look: [JC, 2.2, -5], fov: 52,
+  actors: [A('jJudge', JC, -5.1, { expr: lip(37.5 + t, 'angry'), L: t > 0.25 ? 'stamp' : 'up', R: 'down' }, t, { y: 0.75 }), popA('DENIED!', t - 0.1, -0.45, JRED)] }));
 // ===== 36.9 "John never got his jet." the jet flies away, John sobs =====
-shot(36.9, (t, d) => ({ preset: 'jschool', jet: { x: JSY - 2 - t * 3, y: 6 + t * 2.5, z: -2 - t * 5, ry: Math.PI / 2 + 0.9, rx: -0.15, noz: 0.2, gear: 0, heat: 0.8 }, cam: push(t, d, [JSY + 1.2, 1.3, 11], [JSY + 1.0, 1.25, 10.4]), look: [JSY - 1, 3.2, 2], fov: 58, keep: [[JSY - 4, 9, -6]],
+shot(38.62, (t, d) => ({ preset: 'jschool', jet: { x: JSY - 2 - t * 3, y: 6 + t * 2.5, z: -2 - t * 5, ry: Math.PI / 2 + 0.9, rx: -0.15, noz: 0.2, gear: 0, heat: 0.8 }, cam: push(t, d, [JSY + 1.2, 1.3, 11], [JSY + 1.0, 1.25, 10.4]), look: [JSY - 1, 3.2, 2], fov: 58, keep: [[JSY - 4, 9, -6]],
   actors: [A('jJohn', JSY + 0.6, 7.8, { expr: 'sob', L: 'cheek', R: 'up', headTilt: 10 }, t), popA('NO JET.', t - 0.4, -0.45, JRED)] }));
 // 38.8 "But Pepsi quietly changed the ad... to seven HUNDRED million points." TV push-in
-shot(38.8, (t, d) => ({ preset: 'jroom', tv: { mode: t < 1.2 ? 'jet' : 'jet700', t }, flash: t > 1.2 && t < 1.3 ? 0.4 : 0, cam: push(t, d, [JR - 0.2, 0.95, -0.55], [JR - 0.2, 0.92, -0.9]), look: [JR - 0.2, 0.9, -1.78], fov: 44, minD: 0.3, actors: [] }));
+shot(40.52, (t, d) => ({ preset: 'jroom', tv: { mode: t < 1.2 ? 'jet' : 'jet700', t }, flash: t > 1.2 && t < 1.3 ? 0.4 : 0, cam: push(t, d, [JR - 0.2, 0.95, -0.55], [JR - 0.2, 0.92, -0.9]), look: [JR - 0.2, 0.9, -1.78], fov: 44, minD: 0.3, actors: [] }));
 // 41.0 John stares at the TV, jaw drop; friend laughs
-shot(41.0, (t, d) => ({ preset: 'jroom', tv: { mode: 'jet700', t }, cam: push(t, d, [JR + 0.4, 1.45, -1.3], [JR + 0.3, 1.45, -1.1]), look: [JR - 0.3, 1.2, 0.8], fov: 52,
+shot(42.72, (t, d) => ({ preset: 'jroom', tv: { mode: 'jet700', t }, cam: push(t, d, [JR + 0.4, 1.45, -1.3], [JR + 0.3, 1.45, -1.1]), look: [JR - 0.3, 1.2, 0.8], fov: 52,
   actors: [A('jJohn', JR - 0.6, 0.85, { expr: 'shock', L: 'cheek', R: 'cheek', sweat: true }, t), A('jPal1', JR + 0.6, 1.0, { expr: 'laugh', L: 'belly', R: 'point', tilt: 8 }, t)] }));
 // ===== 42.4 CTA + loop: back to the hook framing =====
-shot(42.4, (t, d) => ({ preset: 'jschool', jet: HOV(t + 3), check: CHK(JSY + 1.05, 1.22, 12.4, { ry: -0.15, rz: Math.sin(t * 3) * 0.03, s: 1.3 }), papers: t + 3, papersAt: [JSY, 0, 6],
+shot(44.12, (t, d) => ({ preset: 'jschool', jet: HOV(t + 3), check: CHK(JSY + 1.05, 1.22, 12.4, { ry: -0.15, rz: Math.sin(t * 3) * 0.03, s: 1.3 }), papers: t + 3, papersAt: [JSY, 0, 6],
   cam: push(t, d, [JSY + 2.4, 1.05, 16.6], [JSY + 2.2, 1.0, 16.2]), look: [JSY + 0.2, 3.0, 4], fov: 62, actors: [A('jJohn', JSY + 0.9, 12.2, { expr: 'wink', L: 'hip', R: { to: [0.2, 0.15] }, tilt: -4 }, t, { crop: true }), hookT('WOULD YOU', 'MAIL IT?', t)] }));
