@@ -2,14 +2,19 @@ N|His wife was kidnapped. The ransom was two million dollars. He refused to pay 
 KID|Two million by midnight… or you never see Claire again.
 MARK|No.
 N|The whole town called him a monster. Reporters camped outside his mansion.
+N|Her mother cried on live TV.
 DET|Mr. Hale, your wife could die tonight.
 MARK|She won't.
+N|Day two. A photo arrived. Claire, tied to a chair… with a fresh manicure.
+MARK|Interesting.
 N|The next call was worse.
 CLAIRE|Mark, please! They're hurting me! Just pay them!
 N|But behind her scream… a dog barked. Three short barks. Then a howl.
 N|Mark knew that bark. He heard it every Saturday… at the house of Claire's tennis coach, Derek.
 N|Police kicked down Derek's door.
 N|Claire wasn't tied up. She was packing. Two tickets to Mexico. A bottle of champagne.
+DEREK|Babe… we have to go. Now!
 CLAIRE|You were supposed to pay!
+N|The ransom account? In her own name.
 MARK|I read the prenup, Claire. Commit a crime… you get nothing.
 N|She tried to steal two million… and lost twenty.
