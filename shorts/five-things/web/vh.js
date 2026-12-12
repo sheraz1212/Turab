@@ -80,7 +80,7 @@ const VTV = (() => { const G = new THREE.Group(); scene.add(G); G.visible = fals
 
 // real 3D chrome handcuffs: two ratchet cuffs (double strand + single toothed arm), lock boxes with keyholes, swivel + 3-link chain
 const VCUFF = (() => { const G = new THREE.Group(); scene.add(G); G.visible = false;
-  const CH = new THREE.MeshPhysicalMaterial({ color: '#c4ccd8', metalness: 1, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 2.2 }), DK = new THREE.MeshStandardMaterial({ color: '#2a2c30', metalness: 0.8, roughness: 0.35 });
+  const CH = new THREE.MeshPhysicalMaterial({ color: '#eef1f6', metalness: 0.55, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.3, emissive: '#3a3e46', emissiveIntensity: 0.35 }), DK = new THREE.MeshStandardMaterial({ color: '#2a2c30', metalness: 0.8, roughness: 0.35 });
   for (const sx of [-1, 1]) { const C = new THREE.Group(); C.position.set(sx * 0.075, 0, 0); C.rotation.z = sx * 0.18; G.add(C);
     for (const dz of [-0.006, 0.006]) add(new THREE.TorusGeometry(0.045, 0.0045, 10, 40, Math.PI * 1.25), CH, 0, 0, dz, C).rotation.z = Math.PI * (sx > 0 ? 0.62 : 0.13);
     const arm = add(new THREE.TorusGeometry(0.045, 0.006, 10, 40, Math.PI * 0.9), CH, 0, 0, 0, C); arm.rotation.z = Math.PI * (sx > 0 ? -0.28 : 1.38);

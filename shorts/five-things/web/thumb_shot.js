@@ -16,7 +16,7 @@ const PRN = (o = {}) => ({ x: MST - 0.25, y: 0.842, z: -0.8, rx: -Math.PI / 2, r
 const BEACH = (t, o = {}) => V('vHarB', VB - 0.4, 1.2, { expr: 'smug', R: 'up', shades: true, ...o }, t, { props: [{ kind: 'flute', hand: 1, s: 1.6 }] });
 
 // ================= HOOK: handcuffs in the mansion, he's on a beach =================
-shot(0.0, (t, d) => ({ preset: 'vhall', vpolice: true, vcuffs: CUFF({ y: 1.18, z: HV.z + 0.16, s: 1.5, rx: 0.5 }),
+shot(0.0, (t, d) => ({ preset: 'vhall', vpolice: true, vcuffs: CUFF({ y: 1.2, z: HV.z + 0.3, s: 2.1, rx: 0.15 }),
   cam: [HV.x, 1.38, HV.z + 2.3], look: [HV.x, 1.38, HV.z], fov: 46, nofit: true, minD: 0.3,
   actors: [VC(0, { expr: 'terror', tears: 2, sweat: 1, L: 'belly', R: 'belly' })] }));
 shot(1.0, (t, d) => ({ preset: 'vbeach', cam: [VB - 0.3, 1.45, 3.3], look: [VB - 0.3, 1.45, 0], fov: 46, nofit: true, minD: 0.3, actors: [BEACH(0, { shades: false, expr: 'smug' })] }));
