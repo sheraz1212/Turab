@@ -1,17 +1,17 @@
-VANESSA|I married a millionaire for his money… now I'm in handcuffs, and he's on a beach.
+N|She married a millionaire for his money… now she's in handcuffs, and he's on a beach.
 VANESSA|Here are five things I wish I knew. Number five… is why he really married me.
-VANESSA|I was a waitress with three hundred dollars in rent due. He tipped me a diamond ring.
-VANESSA|Number one: read the prenup.
+N|She was a waitress with three hundred dollars in rent due. He tipped her a diamond ring.
+N|Number one: read the prenup.
 HAROLD|Just sign here, darling.
-VANESSA|If he died in the first five years, I'd get nothing. So I waited.
-VANESSA|Number two: his weak heart was a lie. Those pills? Vitamins.
-VANESSA|I counted the days. He counted my mistakes.
-VANESSA|Number three: the gardener who smiled at me every morning… was his son.
+N|If he died in the first five years, she'd get nothing. So she waited.
+N|Number two: his weak heart was a lie. Those pills? Vitamins.
+N|She counted the days. He counted her mistakes.
+N|Number three: the gardener who smiled at her every morning… was his son.
 SON|Morning, stepmother.
-VANESSA|Number four: there were cameras in every room. Even in the kitchen… where I swapped his pills.
+N|Number four: there were cameras in every room. Even in the kitchen… where she swapped his pills.
 VANESSA|Number five. Why would a man worth forty million marry a girl like me?
-VANESSA|Every company, every account, every debt… was in my name.
-VANESSA|Two years of signatures. Every "sign here, darling"… was a trap.
+N|Every company, every account, every debt… was in her name.
+N|Two years of signatures. Every "sign here, darling"… was a trap.
 DET|Vanessa Cole, you're under arrest. Forty million in fraud… and attempted murder.
 HAROLD|Thank you, darling.
 VANESSA|I married him for his money. He married me… for my name.
