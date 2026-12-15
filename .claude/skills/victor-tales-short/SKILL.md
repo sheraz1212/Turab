@@ -26,6 +26,7 @@ The only one near 50% retention was Chalk + Valve, which had a mystery hook. So 
 Targets: >70% viewed vs swiped, average view duration >80% of length.
 
 ## 0. Golden rules (the user enforces these hard)
+0. **(2026-12-15, permanent) Characters are FULL 3D bodies (body3d.js Rig3), never flat paper cards. Copy the reference camera angles + camera moves shot by shot. Characters move fast like the reference, never slow. Music changes at every story turn.**
 1. **Copy the reference first, then upgrade.** Match it shot by shot: camera angle, how close the characters are,
    brightness, what is in the background, camera speed, expressions, colours, clothes. Then make it *better*.
 2. **Never add your own style choices without asking** (no fog/haze, no extra effects, no colour shifts, no random props).
