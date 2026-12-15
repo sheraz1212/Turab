@@ -1,0 +1,21 @@
+N|He fell asleep in his own bed... and woke up on a giant ship. In the year 1912.
+N|The middle of the North Atlantic. At night.
+N|Then he saw the name on the side. Titanic.
+N|Of every ship in history... he woke up on the worst one.
+N|So he ran straight to the captain.
+MAX|Captain! Turn the ship around!
+CAPTAIN|Why?
+MAX|An iceberg is coming!
+CAPTAIN|Son, there is no iceberg.
+MAX|Trust me! It's coming!
+N|The captain told the crew to throw him out.
+N|He sprinted across the deck, jumped over a dinner table, crashed into a waiter... and somehow landed on the bridge.
+LOOKOUT|Iceberg! Right ahead!
+N|And there it was. A massive iceberg.
+OFFICER|Hard to starboard!
+N|The crew spun the wheel. But the ship was too big to turn in time.
+N|People panicked. Some jumped into the freezing water. Others ran for the lifeboats. But there weren't enough for everyone.
+N|He just stood there... as the ship hit the iceberg.
+CAPTAIN|Thank you... for trying to warn us.
+N|But history can never be changed.
+N|He woke up. In his own bed. Holding a ticket. April 14th, 1912.
