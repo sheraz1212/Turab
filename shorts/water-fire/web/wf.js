@@ -187,6 +187,7 @@ ZONE = 'wf';
 // ---------- presets ----------
 Object.assign(PRESET, {
   wfDay: { sky: false, cardTint: '#ffffff', vig: 0.15, hemi: ['#d8ecff', '#7a6a50', 1.7], key: ['#fff2dc', 2.6], fog: ['#000', 0], sun: [0.45, 0.8, 0.55], expo: 1.05, sat: 1.18, env: skyEnv('#3a7ae0', '#c8e8ff', '#6a8a5a'), bloomK: 0.35, thr: 1.05, zones: ['wf', 'fx'], wfsky: 0 },
+  wfTh: { sky: false, cardTint: '#ffffff', vig: 0.0, hemi: ['#e8f2ff', '#8a7a60', 1.8], key: ['#fff6ea', 2.6], fog: ['#000', 0], sun: [0.45, 0.8, 0.55], expo: 1.05, sat: 1.2, env: skyEnv('#3a7ae0', '#c8e8ff', '#6a8a5a'), bloomK: 0.05, thr: 2.0, zones: ['wf', 'fx'], wfsky: 0 },
   wfRed: { sky: false, cardTint: '#ffffff', vig: 0.28, hemi: ['#ff9a6a', '#3a1a14', 1.6], key: ['#ffb070', 2.2], fog: ['#000', 0], sun: [-0.2, 0.6, 0.75], expo: 1.08, sat: 1.15, env: skyEnv('#3a0a0a', '#ff6a2a', '#2a1010'), bloomK: 0.6, thr: 0.95, zones: ['wf', 'fx'], wfsky: 1 },
   wfIn: { sky: false, cardTint: '#ffffff', vig: 0.2, hemi: ['#ffe8d0', '#5a4030', 1.6], key: ['#fff0dc', 1.1], fog: ['#000', 0], sun: [0.3, 0.9, 0.4], expo: 1.08, sat: 1.14, env: skyEnv('#5a4030', '#a88a60', '#3a2a1a'), bloomK: 0.35, thr: 1.0, zones: ['wfin', 'fx'] },
   wfX: { sky: false, cardTint: '#ffffff', vig: 0.25, hemi: ['#ffd8c0', '#3a2a24', 1.8], key: ['#fff0dc', 1.6], fog: ['#000', 0], sun: [0.2, 0.7, 0.8], expo: 1.08, sat: 1.15, env: skyEnv('#3a1a14', '#a85a3a', '#2a1a14'), bloomK: 0.6, thr: 0.95, zones: ['wfx', 'fx'] },

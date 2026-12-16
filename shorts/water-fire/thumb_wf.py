@@ -1,28 +1,25 @@
-from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
+from PIL import Image,ImageDraw,ImageFont
+import numpy as np
 F='/tmp/claude-0/-home-user-Turab/9001d7c8-2026-5093-a75f-00778a990f65/scratchpad/brand/LuckiestGuy.ttf'
 W,H=1080,1920
-o=Image.new('RGB',(W,H))
-a=Image.open('th/f5001.jpg').crop((270,0,810,1920))
-b=Image.open('th/f5002.jpg').crop((270,0,810,1920))
-o.paste(a,(0,0)); o.paste(b,(540,0))
-o=ImageEnhance.Contrast(ImageEnhance.Color(o).enhance(1.15)).enhance(1.06).convert('RGBA')
-# glows at fists
-g=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(g)
-for (x,y,c) in [(40,850,(255,150,30)),(485,850,(255,150,30)),(585,850,(70,190,255)),(1035,850,(70,190,255))]:
-    for r,al in [(120,70),(80,110),(45,140)]:
-        gd.ellipse((x-r,y-r,x+r,y+r),fill=c+(al,))
-g=g.filter(ImageFilter.GaussianBlur(35))
-o=Image.alpha_composite(o,g)
-# seam glow
-s=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(s).rectangle((526,0,554,H),fill=(255,255,255,200)); s=s.filter(ImageFilter.GaussianBlur(10))
-o=Image.alpha_composite(o,s); d=ImageDraw.Draw(o); d.rectangle((536,0,544,H),fill='white')
+a=Image.open('th/f5001.jpg').crop((270,0,810,1920)); b=Image.open('th/f5002.jpg').crop((270,0,810,1920))
+def sky(im,top,bot,ymax):
+    x=np.asarray(im).astype(np.float32); r,g,bb=x[...,0],x[...,1],x[...,2]
+    mx=x.max(-1); mn=x.min(-1)
+    m=((mn>185)&(mx-mn<40)).astype(np.float32); m[ymax:]=0
+    yy=np.linspace(0,1,x.shape[0])[:,None,None]
+    grad=np.array(top)[None,None]*(1-yy)+np.array(bot)[None,None]*yy
+    x=x*(1-m[...,None])+grad*m[...,None]
+    return Image.fromarray(x.clip(0,255).astype(np.uint8))
+a=sky(a,(200,30,10),(255,150,40),660)
+b=sky(b,(20,110,220),(120,210,255),190)
+o=Image.new('RGB',(W,H)); o.paste(a,(0,0)); o.paste(b,(540,0))
+d=ImageDraw.Draw(o); d.rectangle((537,0,543,H),fill='white')
 def T(t,cx,cy,size,col,sw=14):
     f=ImageFont.truetype(F,size); w=d.textlength(t,font=f)
     d.text((cx-w/2+8,cy+10),t,font=f,fill='black',stroke_width=sw,stroke_fill='black')
     d.text((cx-w/2,cy),t,font=f,fill=col,stroke_width=sw,stroke_fill='black')
-T('FIRE',270,90,165,(255,120,30))
-T('WATER',810,100,140,(70,210,255))
-T('+',540,1150,230,'white',16)
-T('= ?',540,1560,250,(255,225,40),18)
-o.convert('RGB').save('Water_And_Fire_thumbnail.jpg',quality=94)
-o.convert('RGB').resize((540,960)).save('tprev.jpg')
+T('FIRE',290,470,170,(255,200,40))
+T('WATER',790,480,140,(255,255,255))
+T('= ?',540,1570,250,(255,225,40),18)
+o.save('Water_And_Fire_thumbnail.jpg',quality=95); o.resize((540,960)).save('tprev.jpg')
