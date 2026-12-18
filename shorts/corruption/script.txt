@@ -1,0 +1,28 @@
+N|A parasite is corrupting our town.
+N|It started as a black spot behind our school. Some kid poked it with a stick.
+N|By morning, the whole playground was black.
+N|Corrupted trees grow teeth. Corrupted houses breathe.
+N|But the worst part? It got people. One touch, and your eyes go white.
+N|And they can only say one thing. The last thing they said. Forever.
+N|Our mailman bangs on our door every night, smiling.
+MAIL|Nice day, huh?
+N|Now everyone's careful. Mister Gibbs next door only says what he loves.
+GIBBS|My cat. My mailbox. My sandwich.
+N|There's one safe place. The lighthouse. The parasite can't cross water.
+N|And every night, a girl on the radio says,
+GIRL|The lighthouse is safe. Come.
+N|Tomorrow was our turn to go.
+N|Then at dinner, the floor went soft. It grabbed Dad's foot.
+N|In seconds, the black was at his neck. His eyes went white.
+N|Mom pulled me into the attic. Then, right below us, Dad whispered,
+DAD|Nice night.
+N|Mom yelled run. We jumped onto the roof. The street below was black, and breathing.
+N|At the beach, it grabbed Mom. She didn't scream. She just said,
+MOM|I love you.
+N|I rowed until my arms gave out. Then I climbed onto the rock.
+N|I ran up the stairs, laughing. The girl was there.
+GIRL|The lighthouse is safe. Please come.
+N|Then she turned around. Her eyes were white. Behind her, my whole class.
+N|The black was already at my knee. Whatever I said next, I'd say forever.
+N|So I grabbed the microphone.
+ME|Stay away from the lighthouse!
