@@ -223,6 +223,7 @@ Object.assign(PRESET, {
   nkLw: nkP({ hemi: ['#8ad0c8', '#1a3a3a', 1.7], key: ['#c8f0e8', 1.4], sun: [0.3, 0.8, 0.5], env: NKE.lake, nksky: 1, fog: ['#14383c', 0.022], zones: ['nk', 'nkL', 'nkLw', 'fx'] }),
   nkF: nkP({ hemi: ['#f0e0f0', '#5a5050', 1.4], key: ['#fff0f0', 1.6], sun: [0.2, 0.5, -0.8], env: NKE.dawn, nksky: 2, fog: ['#d8c8d8', 0.035], zones: ['nk', 'nkF', 'fx'] }),
   nkVT: nkP({ hemi: ['#ffffff', '#5a5048', 1.5], key: ['#fff6ec', 2.4], sun: [0.3, 0.6, 0.9], env: NKE.eve, nksky: 0, bloomK: 0.03, zones: ['nk', 'nkV', 'fx'] }),
+  nkDT: nkP({ hemi: ['#ffffff', '#5a4a40', 1.5], key: ['#fff6ec', 2.4], sun: [0.3, 0.7, 0.9], env: NKE.night, nksky: 1, bloomK: 0.03, zones: ['nk', 'nkD', 'fx'] }),
   nkRn: nkP({ hemi: ['#8aa0d8', '#2a1a14', 1.2], key: ['#b8c8ff', 1.1], sun: [0.3, 0.8, 0.6], env: NKE.night, nksky: 1, zones: ['nk', 'nkR', 'fx'] }),
   nkHf: nkP({ hemi: ['#e0c0e0', '#3a2a40', 1.4], key: ['#ffd0d8', 1.8], sun: [-0.3, 0.5, 0.8], env: NKE.dusk, nksky: 3, fog: ['#c8a0c0', 0.03], zones: ['nk', 'nkH', 'fx'] }),
   nkC: nkP({ hemi: ['#8aa0d8', '#1a1a24', 1.25], key: ['#b8c8ff', 1.3], sun: [0.3, 0.8, 0.6], env: NKE.night, nksky: 1, zones: ['nk', 'nkC', 'fx'] }),

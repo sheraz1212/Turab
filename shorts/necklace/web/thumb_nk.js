@@ -1,4 +1,4 @@
 const THUMB = {
-  5001: () => { at('V'); return { preset: 'nkVT', handheld: 0, nofit: true, minD: 0.5, vig: 0.08, ...{ cam: X([0.25, 1.35, 4.3]), look: X([0, 1.55, 1.5]) }, fov: 50,
-    actors: [A(MAD, 0, 0, 1.5, { expr: 'angry', mouth: 'O', collar: 1, L: 'fist', R: 'up' }, 0.4, 0.1)] }; },
+  5001: () => { at('D'); return { preset: 'nkDT', handheld: 0, nofit: true, minD: 0.5, vig: 0.08, nk: { eye: 0 }, cam: X([0.3, 1.35, 5.0]), look: X([0, 2.4, -4]), fov: 60,
+    actors: [A(LEO, 0, 0, 2.4, { expr: 'terror', collar: 1, L: 'cheek', R: 'cheek' }, 0.4, 0.05)] }; },
 };
