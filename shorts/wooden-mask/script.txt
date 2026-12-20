@@ -1,0 +1,24 @@
+N|In this town, when you turn thirteen, you get a wooden mask. It shows the power of your beast.
+N|But when I put mine on, it got stuck on my face.
+N|The fox makes you invisible. The viper gives you deadly poison. Take it off, and the power is yours forever.
+N|My best friend Milo got the demon. That one comes once in a hundred years. Now he flies and breaks walls.
+N|Last week, it was my turn. The mayor carves every mask himself, with his old knife.
+N|I put it on. Nothing happened. The wood just stayed blank.
+N|I pulled. It didn't move. Then something sharp went into my face.
+MAYOR|I don't know. This never happened before.
+N|That night, I heard somebody screaming outside.
+MOM|It's just the wind.
+N|By morning, wood covered my shoulders. Milo pulled with all his demon strength. Nothing.
+N|On the third day, the doctor got a saw.
+ME|Stop! I can feel it!
+N|Something came out of the wood. Not blood. Sticky, like syrup.
+DOC|It's alive.
+N|On the fourth day, I couldn't eat. I drank a whole bathtub. Still thirsty.
+N|Mom put three locks on my door. But every night, I woke up outside, next to the old tree.
+N|On the seventh night, I couldn't lift my feet. Roots grew from my legs into the ground.
+ME|Mom! Help me!
+N|She opened the window. She looked right at me. And closed it.
+N|Mom made a poster with my face. Milo sat next to me and cried.
+N|That night, I screamed again. And somebody screamed back. From the old tree. A kid, just like me.
+N|All our masks are carved out of him. It was never the wind.
+N|And this morning, another boy turned thirteen. The mayor picked up his knife, and walked over to me.
