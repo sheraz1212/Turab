@@ -195,6 +195,8 @@ Object.assign(PRESET, {
   ppR: wmP({ hemi: ['#5a70b8', '#141420', 1.3], key: ['#9ab0ff', 1.1], sun: [0.3, 0.8, 0.45], env: WME.night, wmsky: 'night', zones: ['wm', 'wmR', 'fx'] }),
   ppY: wmP({ hemi: ['#d8e8ff', '#7a6a4a', 1.45], key: ['#fff2dc', 2.7], sun: [0.45, 0.85, 0.65], env: WME.day, wmsky: 'day', zones: ['wm', 'wmY', 'fx'] }),
   ppYs: wmP({ hemi: ['#ffc8a0', '#5a3a3a', 1.35], key: ['#ffb070', 2.3], sun: [0.8, 0.35, 0.5], env: WME.day, wmsky: 'day', sat: 1.2, zones: ['wm', 'wmY', 'wmYn', 'fx'] }),
+  ppYnT: wmP({ hemi: ['#a8b4e8', '#3a3a52', 2.1], key: ['#fff6ec', 2.2], sun: [0.5, 0.7, 0.9], env: WME.night, wmsky: 'night', zones: ['wm', 'wmY', 'wmYn', 'fx'] }),
+  ppYnT2: wmP({ hemi: ['#94a4e0', '#2a2a40', 1.8], key: ['#fff2e6', 1.8], sun: [0.5, 0.7, 0.9], env: WME.night, wmsky: 'night', zones: ['wm', 'wmY', 'wmYn', 'fx'] }),
   ppYn: wmP({ hemi: ['#6a80c8', '#141420', 1.3], key: ['#a8b8ff', 1.15], sun: [0.3, 0.8, 0.45], env: WME.night, wmsky: 'night', zones: ['wm', 'wmY', 'wmYn', 'fx'] }),
   ppV: wmP({ hemi: ['#8a90c8', '#3a2a20', 1.2], key: ['#a8b8ff', 0.6], sun: [0.3, 0.8, 0.5], env: WME.inN, zones: ['wm', 'wmV', 'fx'] }),
   ppF: wmP({ hemi: ['#6a80c8', '#101018', 1.25], key: ['#c8d8ff', 1.3], sun: [0.1, 0.5, -0.9], env: WME.night, wmsky: 'night', zones: ['wm', 'wmF', 'fx'] }),
