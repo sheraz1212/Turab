@@ -1,0 +1,4 @@
+const TS = (cam, look, fov, sp) => () => { at('X'); const p = sp; const T = TEAM(p, 3, -0.15); return { preset: 'xmN', nofit: true, handheld: 0, cam: X(cam), look: X(look), fov, an: T.an, xm: { sl: T.sl, rein: T.rein, trail: [...Array(16)].map((_, i) => X([p[0] - i * 0.35, p[1] - i * 0.05 + Math.sin(i) * 0.1, p[2] + i * 0.06])) },
+  gifts: [GI(3, p[0] - 0.6, p[1] - 1.6, p[2] + 0.2, 0.6, 0.8, 0.5), GI(1, p[0] + 0.4, p[1] - 2.8, p[2] + 0.5, 1.2, 0.7, 0.3), GI(6, p[0] - 1.4, p[1] - 3.6, p[2] - 0.2, 2.0, 0.75, 0.8)],
+  actors: [SANTA_IN(p, -0.15, { expr: 'laugh', L: 'wheel', R: 'wave' }, 3), LEOW({ expr: 'cry', tears: 1, L: 'reach', R: 'down', headTurn: 0.5 }, 3, 0.35)] }; };
+const THUMB = { 9000: TS([1.6, 5.0, -5.6], [1.4, 6.2, -9], 62, [3.4, 7.7, -6.6]), 9001: TS([1.3, 4.9, -6.2], [1.3, 5.9, -9], 64, [3.0, 7.4, -7.0]) };
