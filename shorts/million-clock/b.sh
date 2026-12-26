@@ -1,0 +1,1 @@
+cd $(dirname $0); DUR=63.9 WORLD="co.js nk.js wm.js wm2.js" POST="pp.js gf.js ck.js" SHOTS="shots_wm.js shots_ck.js" bash build.sh >/dev/null 2>&1; cp web/main.js m.mjs; cp web/shots.js s.mjs; node --check m.mjs && node --check s.mjs && echo OK
