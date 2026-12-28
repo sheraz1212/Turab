@@ -1,0 +1,16 @@
+N|You wake up in 1920 with two dollars in your pocket. Could you become a billionaire?
+LADY|That's two thirty-five, mister.
+N|You're short. She lets you owe her the rest.
+N|Step one: juice, sugar, and sticks. You freeze them and sell ice pops on the beach. Five cents each.
+N|By the end of summer… four hundred dollars.
+N|1924: you print a book of crossword puzzles. All of America goes crazy for it.
+N|1925: everyone wants land in Miami. You buy one lot, and sell it sixteen days later for double.
+N|Then you sell everything. Because you know what's coming.
+N|October 1929. The market crashes. You bet against it… and make one million dollars.
+N|While the banks close, you buy what nobody wants. Stores. Factories. Cheap stocks.
+N|New Year's Eve, 1980. You're a billionaire.
+N|Just one thing left. You walk back into the old corner store.
+YOU|I still owe you thirty-five cents.
+N|The old lady smiles and slides a pile of papers across the counter.
+LADY|I copied every move you made.
+N|She owns more than you.
