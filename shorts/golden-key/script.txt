@@ -1,0 +1,17 @@
+N|A poor boy finds a golden key in the street. It opens every door in the city.
+BOY|Every door?
+N|The bakery. Free bread. The jewelry store. Diamonds. The bank vault… gold bars.
+N|In one week, he's the richest kid in town.
+N|But every time he turns the key… a little more of it turns silver.
+N|He doesn't notice. He keeps opening.
+N|A mansion. A sports car. A private jet.
+N|Then he looks down. The key is almost all silver.
+BOY|Why is it changing?
+N|One more door. The last bit of gold disappears.
+N|Now the key opens only one door in the whole city.
+N|He follows it… down a dark alley… to a door with no handle.
+N|Click. Inside, a man in a black coat is waiting.
+OWNER|I lost that key a long time ago. Thank you for bringing it home.
+N|The door slams shut behind him. It's a jail cell.
+OWNER|Every door you opened… has your fingerprints on it.
+N|And outside, the police are already knocking.
