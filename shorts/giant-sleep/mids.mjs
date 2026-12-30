@@ -1,0 +1,10 @@
+import fs from 'fs';
+const src = fs.readFileSync('web/wt.js','utf8');
+const starts=[]; 
+const m = src.match(/const WTS ?= ?\[[^\]]*\]/)[0]; const WTS = eval(m.replace(/const WTS ?=/,""));
+const L = src.match(/const LST ?= ?\[[^\]]*\]/)[0]; const LST = eval(L.replace(/const LST ?=/,""));
+const W=(i)=>WTS[Math.min(i,WTS.length-1)];
+const body = fs.readFileSync('web/shots_gs.js','utf8');
+for (const mm of body.matchAll(/^sh\(([^,]+),/gm)) starts.push(eval(mm[1]));
+starts.push(67.0); const f=[]; for(let i=0;i<starts.length-1;i++) f.push(Math.round((starts[i]+starts[i+1])/2*30));
+console.log(starts.length-1, starts.map(x=>x.toFixed(2)).join(' ')); fs.writeFileSync('mids.txt', f.join(','));

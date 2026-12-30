@@ -1,0 +1,1 @@
+const THUMB = { 9000: () => (SX.GB = 5700, at('GB'), { preset: 'gsB', cam: X([-0.05, 2.0, 1.5]), look: X([0.0, 1.3, -2.6]), fov: 64, shadowExt: 6, actors: [GSLIE(0)], gs: { quilt: 'lie', clock: { s: 40 }, bookB: 'e' } }) };
