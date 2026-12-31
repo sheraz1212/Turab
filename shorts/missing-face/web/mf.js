@@ -159,5 +159,5 @@ const mfUpdate = (S, t) => { const L = PRESET[S.preset || 'snow'], O = S.mf || {
     gsPutM(MF.gl, O.glove); MF.pud.visible = !!O.pud; if (O.pud) { MF.pud.position.set(O.pud[0], O.pud[1], O.pud[2]); MF.pud.scale.setScalar(O.pud[3] || 1); } }
   if (Z.includes('wmxH')) { MF.hd.rotation.y = O.door || 0; MF.flames.forEach((m, k) => m.scale.set(1, 0.75 + 0.35 * Math.sin(t * 13 + k * 2.1), 1)); MF.fire.intensity = 7 * (0.85 + 0.15 * Math.sin(t * 17) * Math.sin(t * 11)); }
   if (Z.includes('wmxM')) { MF.fl2.forEach((m, k) => m.scale.set(1, 0.9 + 0.2 * Math.sin(t * 14 + k * 1.7), 1)); MF.md.visible = !!O.mdoor; if (O.mdoor) { MF.md.position.set(O.mdoor[0], 0.01, O.mdoor[1]); MF.md.rotation.y = O.mdoor[2]; } }
-  if (Z.includes('wmxB')) { MF.bd.rotation.y = -(O.bdoor || 0) * -1; MF.desk.position.set(...(O.desk || [-1.9, 0, -2.6])); MF.desk.rotation.y = O.deskR || 0; gsPutM(MF.gl2, O.glove); } };
+  if (Z.includes('wmxB')) { MF.bd.rotation.y = -(O.bdoor || 0); MF.desk.position.set(...(O.desk || [-1.9, 0, -2.6])); MF.desk.rotation.y = O.deskR || 0; gsPutM(MF.gl2, O.glove); } };
 const gsPutM = (G, a) => { G.visible = !!a; if (!a) return; G.position.set(...a.p); G.rotation.set(a.rx || 0, a.ry || 0, a.rz || 0); G.scale.setScalar(a.s || 1); };
